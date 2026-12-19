@@ -1,0 +1,220 @@
+/* ===== SETTINGS: the only things you normally need to edit ===== */
+const SETTINGS={
+  SITE:'https://www.swartlandrelocations.co.za',   /* your main Webflow website */
+  ABOUT_PATH:'/about', SERVICES_PATH:'/services',   /* where the About and Our Services menu items go on your Webflow site */
+  QUOTE:'https://swartland-relocations-online-quote.lovable.app/',
+  WA:'27220010989',                                 /* WhatsApp number: digits only, with country code */
+  FORM_ENDPOINT:''                                  /* paste your Formspree form URL here so the quote forms really send */
+};
+const QUOTE=SETTINGS.QUOTE, WA=SETTINGS.WA;
+const BASE=document.documentElement.dataset.base||'';
+const U=id=>BASE?`${BASE}${id}/`:`#${id}`;
+const HOME=BASE?SETTINGS.SITE+'/':'#cape-town';
+const abs=p=>new URL(p,location.href).href;
+async function sendForm(data){
+  if(!SETTINGS.FORM_ENDPOINT)return {preview:true};
+  const r=await fetch(SETTINGS.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+  return {ok:r.ok};
+}
+/* ===== LOCATION DATA (one entry per page). The same fields feed the Webflow CMS import file. Link a page with page-url#slug ===== */
+const TRUCK=BASE+'assets/truck.jpg', BOXES=BASE+'assets/boxes.png';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byId=Object.fromEntries(LOC.map(l=>[l.id,l]));
+const ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const ICO={home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',office:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/>',sofa:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2"/>',box:'<path d="M3 7.500 12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500 12 12l9-4.500M12 12v9"/>',store:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M8 20v-6h8v6"/>',car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/>',pin:'<path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.500"/>',phone:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',lpin:'<path d="M12 21s-6-5.200-6-10a6 6 0 0 1 12 0c0 4.800-6 10-6 10z"/><path d="M9.500 11.800 12 9.600l2.500 2.200V14.500h-5z"/>',route:'<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3.500 3.500 0 0 0 0-7h-2a3.500 3.500 0 0 1 0-7h6"/>',omove:'<rect x="3" y="3" width="11" height="18" rx="1.500"/><path d="M6.500 7h4M6.500 11h4M6.500 15h4M17 12h4M19 9.500l2.500 2.500-2.500 2.500"/>',pack:'<path d="M3 7.500 12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500 12 12l9-4.500M12 12v9M7.500 5.200l9 4.500"/>',vcar:'<path d="M4 17v-4.500L5.800 8A2 2 0 0 1 7.700 7h8.600a2 2 0 0 1 1.900 1L20 12.500V17M3 17h18M6 17v2M18 17v2"/><path d="M4 12.500h16"/><circle cx="7.500" cy="15" r=".6"/><circle cx="16.500" cy="15" r=".6"/>',wh:'<path d="M3 9.500 12 4l9 5.500V20H3z"/><path d="M7 20v-6h10v6M7 16h10M7 18h10"/>',refresh:'<path d="M20 11a8 8 0 0 0-14-4M4 5v4h4M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/>',paw:'<circle cx="6" cy="11" r="1.8"/><circle cx="10" cy="6.500" r="1.8"/><circle cx="14" cy="6.500" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M12 12c-3 0-5 3-5 5 0 1.700 1.500 2.500 3 2 .7-.2 1.300-.5 2-.5s1.300.3 2 .5c1.500.5 3-.3 3-2 0-2-2-5-5-5z"/>',truck:'<path d="M2 6h12v10H2zM14 9h4l3 3v4h-7zM6 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/>'};
+const svgi=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
+const ic=n=>`<span class="ico">${svgi(n)}</span>`;
+const SPK='<svg class="spk" viewBox="-40 -40 80 80" aria-hidden="true" fill="none" stroke="#ffc531" stroke-width="9" stroke-linecap="round"><path d="M-6 -22 L-16 -38"/><path d="M8 -20 L13 -40"/><path d="M-20 -2 L-38 -8"/></svg>';
+const ELL='<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M196 36 C190 8 120 2 70 6 C24 10 2 28 6 48 C10 68 60 78 110 74 C160 70 192 56 192 34 C192 20 170 12 140 8" fill="none" stroke="#ffc531" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+const CURL='<svg class="arrow" viewBox="0 0 150 70" aria-hidden="true" fill="none" stroke="#ffc531" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 50 C30 22 60 12 90 22 C110 30 96 58 80 50 C62 40 80 14 112 12 L142 8 M124 0 L144 8 L130 24"/></svg>';
+const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const SIZES=['1 bedroom or studio','2 bedrooms','3 bedrooms','4 bedrooms','5 or more bedrooms','Small office (1 to 5 desks)','Medium office (6 to 15 desks)','Large office (16+ desks)'];
+
+function names(k){return LOC.filter(l=>l.kind===k)}
+function menus(cur){
+  const mk=k=>names(k).map(l=>`<a href="${U(l.id)}"${l.id===cur?' aria-current="true"':''}>${esc(l.name)}</a>`).join('');
+  $('dl').innerHTML=mk('Local');$('dn').innerHTML=mk('National');$('ml').innerHTML=mk('Local');$('mn').innerHTML=mk('National');
+  const fl=k=>names(k).map(l=>`<a href="${U(l.id)}">${esc(l.name)}</a>`).join('');
+}
+function closeMenus(){$('drop').hidden=true;$('routesBtn').setAttribute('aria-expanded','false');$('nav').classList.remove('open');$('burger').setAttribute('aria-expanded','false')}
+$('routesBtn').addEventListener('click',e=>{e.stopPropagation();const o=$('drop').hidden;$('drop').hidden=!o;$('routesBtn').setAttribute('aria-expanded',String(o))});
+$('burger').addEventListener('click',e=>{e.stopPropagation();const o=!$('nav').classList.contains('open');$('nav').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',String(o))});
+document.addEventListener('click',e=>{if(!e.target.closest('#drop'))closeMenus();
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();if(g.dataset.opt)selOpt(g.dataset.opt);const t=document.getElementById(g.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
+  const tb=e.target.closest('.tab');if(tb)selOpt(tb.dataset.opt);
+  const a=e.target.closest('.area');if(a){const f=document.getElementById('q_from');if(f){f.value=a.dataset.area;document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const n=document.getElementById('q_name');n&&n.focus({preventScroll:true})},500)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+
+function fields(prefix,l){
+  const nat=l.kind==='National';
+  return {from:nat?'':'',to:''};
+}
+function hidden(l){
+  let q;try{q=new URLSearchParams(location.search)}catch(e){q=new URLSearchParams('')}
+  const keys=['gclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+  return `<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><input type="hidden" name="page" value="${esc(l.id)}"><input type="hidden" name="page_title" value="${esc(l.seo)}">`+keys.map(k=>`<input type="hidden" name="${k}" value="${esc(q.get(k)||'')}">`).join('');
+}
+let CARRAF=0;const SLIDE_MS=3000; /* wait between slides, in milliseconds */
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.200 5.900 20.600l1.400-6.800L2.200 9.100l6.900-.8z"/></svg>';
+const REVL=[{q:'Packing, loading and unpacking were handled so carefully that not a single glass broke. The team was on time, friendly and tidy.',n:'Lize van der Merwe',r:'Durbanville'},{q:'We relocated our office over a weekend and opened on Monday as normal. Clear communication from the quote to the very last desk.',n:'Sipho Khumalo',r:'Bellville'},{q:'Our estate has strict moving rules and Swartland sorted everything out beforehand. It was the calmest move we have ever had.',n:'Michael Jacobs',r:'Somerset West'}];
+const REVN=[{q:'Moving from Cape Town to Johannesburg felt daunting, but we knew where our furniture was the whole way. It arrived within the week, in perfect condition.',n:'Thandi Mokoena',r:'Sandton, Johannesburg'},{q:'They transported our bakkie and our furniture together, and everything arrived on schedule. I would use them again without hesitation.',n:'Pieter Steyn',r:'Gqeberha'},{q:'Honest advice on shared versus dedicated load saved us a lot of stress, and the whole move went exactly as planned.',n:'Anri Botha',r:'Umhlanga, Durban'}];
+const OPT=[
+ {id:'shared',tab:'Shared load',tag:'Most cost effective',h:'Shared load',p:'Your furniture travels on a scheduled route alongside other clients\u2019 goods. It is the more cost effective option, and the trade-off is a slower delivery than a dedicated truck.',pts:[['More cost effective','You share the truck, so you share the cost.'],['Slower delivery','Your goods travel on a scheduled route with other loads.'],['Best for smaller moves','Ideal for flats, smaller homes and part-loads with flexible dates.']]},
+ {id:'dedicated',tab:'Dedicated load',tag:'Fastest option',h:'Dedicated load',p:'A truck loaded with your goods only, from collection to delivery. It is faster than a shared load because there are no other stops, and it is planned around your dates.',pts:[['Faster delivery','No other clients\u2019 goods to collect or drop off along the way.'],['Only your goods','Your furniture is not shared with anyone else.'],['Best for larger moves','Suited to larger homes, offices and commercial relocations.']]},
+ {id:'vehicle',tab:'Vehicles',tag:'Long-distance routes',h:'Vehicle transport',p:'Send your vehicle with the rest of your relocation on our long-distance routes. Choose how it is collected and delivered.',chips:['Cars','Bakkies','Motorbikes','Caravans','Trailers','And more'],depots:['Cape Town (Bellville South)','Durban (Umbogintwini)','Johannesburg (Kaalfontein)','Gqeberha (Port Elizabeth)'],pts:[['Door to door','Collected from your address and delivered to your new one.'],['Depot to depot','Self-drop your vehicle at one of our depots and self-collect it from another at your destination.'],['Dealership to dealership','Moved between dealerships when you are buying or selling.']]}];
+function selOpt(id){
+  const o=OPT.find(x=>x.id===id)||OPT[0],p=$('optpanel');if(!p)return;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.opt===o.id)));
+  p.innerHTML=`<div><span class="ptag">${o.tag}</span><h3>${o.h}</h3><p>${o.p}</p>${o.chips?`<div class="chips">${o.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${o.depots?`<div class="dep"><b>Depot locations</b><small>Vehicles may be self-dropped or self-collected at our depots in the major provinces.</small><div class="chips">${o.depots.map(c=>`<span>${c}</span>`).join('')}</div></div>`:''}<a class="btn dk" href="#quote" data-go="quote">Get a quote ${ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"')}</a></div><ul class="pts">${o.pts.map(x=>`<li><div><b>${x[0]}</b>${x[1]}</div></li>`).join('')}</ul>`;
+}
+function render(){
+  const l=byId[document.documentElement.dataset.page||(location.hash||'').slice(1)]||byId['cape-town'];
+  const nat=l.kind==='National', n=esc(l.name);
+  document.title=l.seo;
+  let ld=document.getElementById('ldjson');if(!ld){ld=document.createElement('script');ld.type='application/ld+json';ld.id='ldjson';document.head.appendChild(ld)}const tok={'{{HOME}}':SETTINGS.SITE+'/','{{HUB}}':BASE?abs(BASE):SETTINGS.SITE+'/locations','{{PAGE}}':BASE?abs(BASE+l.id+'/'):SETTINGS.SITE+'/locations/'+l.id};
+  ld.textContent=l.ldt.replace(/\{\{(HOME|HUB|PAGE)\}\}/g,m=>tok[m]);
+  if(BASE){let c=document.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)}c.href=abs(BASE+l.id+'/')}
+  menus(l.id);
+  $('logoLink').href=HOME;
+  if(BASE)document.querySelectorAll('[data-nav]').forEach(a=>{a.href=SETTINGS.SITE+({home:'/',about:SETTINGS.ABOUT_PATH,services:SETTINGS.SERVICES_PATH}[a.dataset.nav])});
+  $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Hi Swartland Relocations, I would like a quote for a move ${nat?'to or from':'in'} ${l.name}.`);
+  const long=l.name.length>13;
+  const keyw=long?`<span class="sq">${n}</span>`:`<span class="ell">${n}${ELL}</span>`;
+  const h1=`Furniture Removals ${nat?'to and from':'in'} ${keyw}${SPK}`;
+  const A=ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"');
+  const lede=nat?`Moving between the Western Cape and ${n}? We plan the route, confirm your dates and keep you updated, typically in 5 to 7 working days.`:`Packed with care and delivered on your date. We plan every detail of your move so you can simply settle in.`;
+  const checks=nat?['Shared or dedicated load furniture removals','Vehicle transport for cars, bakkies, bikes and caravans','Packing, unpacking and storage available']:['Homes, flats, offices and businesses','Packing, unpacking and storage available','Upload your inventory online, or send our manual form'];
+  const floatT=nat?'Homes, offices and vehicles':'Homes, offices and businesses';
+  const floatP=nat?'Shared or dedicated load, delivered in 5 to 7 working days.':'Packed, protected and delivered on the day you choose.';
+  const qbar=`<form class="qbar" id="quote" data-form="quick" aria-labelledby="qh">
+     <h2 id="qh">Get your ${n} moving quote</h2>
+     <div><label class="f" for="q_name">Your name</label><input id="q_name" name="name" required autocomplete="name"></div>
+     <div><label class="f" for="q_phone">Phone number</label><input id="q_phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
+     <div><label class="f" for="q_from">Moving from</label><input id="q_from" name="from" required placeholder="Suburb or town"></div>
+     <div><label class="f" for="q_to">Moving to</label><input id="q_to" name="to" required placeholder="${nat?'Your new town':'Suburb or town'}"></div>
+     <div><label class="f" for="q_date">Preferred date</label><input id="q_date" name="date" type="date"></div>
+     <button class="btn" type="submit">Get my quote</button>
+     ${hidden(l)}<div class="status" role="status" hidden style="grid-column:1/-1"></div></form>`;
+  const extra=esc(l.extra);
+  const tiles=nat?[['Typical transit','5 to 7 working days'],['Furniture removals','Shared or dedicated load'],['Vehicle transport','Door to door, depot to depot or dealership']]:[['We relocate','Homes, flats, offices and businesses'],['Packing','Full or partial, your choice'],['Storage','For when your dates do not line up']];
+  const nearby=nat?names('Local'):names('National');
+  const rt=nearby.map(x=>`<a href="${U(x.id)}"><span>${nat?'Movers in':'Movers to'} ${esc(x.name)}</span>${ARW}</a>`).join('');
+  const SV=[['lpin','Local Moves','Moving nearby? We\u2019ll handle your move.','#12294d'],['route','National Moves','Moving provinces? We manage every step.','#76b5ff'],['omove','Office Relocations','Moving offices? We coordinate it all.','#ffc531'],['pack','Packing Services','We pack furniture, goods and valuables.','#12294d'],['vcar','Vehicle Transport','Cars and bikes moved with care.','#76b5ff'],['paw','Pet Transport','Pets travel safely to their new home.','#0a84ff'],['wh','Storage Solutions','Need to store your things? We can help.','#ffc531']];
+  const facts=nat?['What you are moving, by volume or number of rooms','Shared or dedicated load','Access at both ends: stairs, lifts and parking','Extras such as packing, storage and vehicle transport','Your collection and delivery dates']:['What you are moving, by volume or number of rooms','Whether it is a home, an office or a business','Access at both addresses: stairs, lifts and parking','Packing, unpacking and storage','Your moving date: month-end and weekends are busiest'];
+  const proc3=nat?'We collect, transport and deliver, and keep you informed along the way. Long-distance relocations typically take 5 to 7 working days.':'We handle the loading, transport and delivery, so you can focus on settling in.';
+  $('page').innerHTML=`
+  <section class="hero"><div class="in hin">
+    <div>
+      <div class="eyebrow">${esc(l.eyebrow)}</div>
+      <h1>${h1}</h1>
+      <p class="lede">${lede}</p>
+      <div class="cta"><a class="btn" href="#quote" data-go="quote">Get a quote ${A}</a><a class="btn line" href="tel:0220010989">022 001 0989</a></div>
+    </div>
+    <div class="pic"><img src="${TRUCK}" alt="Swartland Relocations yellow moving truck on a road in the Western Cape"></div>
+  </div>
+  <div class="in" style="padding-bottom:0">${qbar}</div></section>
+
+  <section class="sec" style="padding-top:150px"><div class="in">
+    <div class="hd"><div class="eyebrow">${nat?'Moving to or from':'Moving in'} ${n}</div><h2>${nat?'Long-distance relocations to and from':'Home, office and business relocations in'} ${n}</h2></div>
+    <div class="cols"><p>${esc(l.intro[0])}</p><p>${esc(l.intro[1])}</p><p>${extra}</p></div>
+    <div class="tiles">${tiles.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
+  </div></section>
+
+  <section class="sec" style="padding-top:24px"><div class="in">
+    <div class="svh"><div><div class="eyebrow">Built around you</div><h2>Our <span class="ell">services${ELL}</span></h2><p>One move. Everything organised.</p></div>
+      <div class="arrows"><button type="button" class="arr pv" id="sprev" aria-label="Previous services">${ARW}</button><button type="button" class="arr nx" id="snext" aria-label="Next services">${ARW}</button></div></div>
+    <div class="car" id="car" tabindex="0" role="region" aria-label="Our services">${SV.map(s=>`<div class="sv"><div class="svc"><span class="ci" style="background:${s[3]}">${svgi(s[0])}</span><div><h3>${s[1]}</h3><p>${s[2]}</p><a class="more" href="#quote" data-go="quote">View more ${CHEV}</a></div></div></div>`).join('')}</div>
+    <div style="text-align:center;margin-top:44px"><a class="btn outl" href="#quote" data-go="quote">View all services</a></div>
+  </div></section>
+
+  <section class="sec tint" id="options"><div class="in">
+    <div class="hd center"><div class="eyebrow">Choose how you move</div><h2>Your relocation, <span class="ell">your way${ELL}</span></h2><p>Pick the option that suits your timeline.</p></div>
+    <div class="opt"><div class="tabs" role="tablist" aria-label="Load options">${OPT.map(o=>`<button type="button" role="tab" class="tab" data-opt="${o.id}" aria-selected="false">${o.tab}</button>`).join('')}</div><div class="panel" id="optpanel" role="tabpanel"></div></div>
+  </div></section>
+
+  <section class="ben"><div class="in"><div class="bpanel">
+    <div class="eyebrow">Experience the difference</div><h2>Our Benefits</h2>
+    <div class="bgrid">
+      <div class="bi"><span class="ci" style="background:#ffc531">${svgi('truck')}</span><div><h3>Nationwide Coverage</h3><p>Reliable home and business moves from the Western Cape to cities across South Africa.</p></div></div>
+      <div class="bi"><span class="ci" style="background:#76b5ff">${svgi('clock')}</span><div><h3>Full-Service Relocations</h3><p>From packing and storage to vehicle and pet transport, everything for your relocation.</p></div></div>
+      <div class="bi"><span class="ci" style="background:#76b5ff">${svgi('phone')}</span><div><h3>Personal Support</h3><p>A dedicated contact from first enquiry to final delivery, keeping you informed.</p></div></div>
+    </div>
+  </div></div></section>
+
+  <section class="sec tint" style="overflow:hidden"><div class="in">
+    <div class="top"><div class="hd"><div class="eyebrow">How it works</div><h2>Our <span class="ell">process${ELL}</span></h2><p>Your relocation, simplified into three clear steps.</p></div><a class="btn dk" href="#quote" data-go="quote">Request a callback ${A}</a></div>
+    <div class="proc">
+      <div class="pc"><span class="ci" style="background:#12294d;margin:0 auto 22px;width:70px;height:70px"><svg viewBox="0 0 24 24" style="stroke:#fff">${ICO.calc}</svg></span><h3>1. Get Quote</h3><p>Complete your inventory online, or send our manual form, and receive a clear moving quote.</p></div>
+      <div class="pc"><span class="ci" style="background:#76b5ff;margin:0 auto 22px;width:70px;height:70px"><svg viewBox="0 0 24 24" style="stroke:#fff">${ICO.cal}</svg></span><h3>2. Confirm Booking</h3><p>Choose your date${nat?' and load option':''}, and we confirm every detail of your relocation.</p></div>
+      <div class="pc"><span class="ci" style="background:#ffc531;margin:0 auto 22px;width:70px;height:70px"><svg viewBox="0 0 24 24" style="stroke:#fff">${ICO.truck}</svg></span><h3>3. Moving Day</h3><p>${proc3}</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="in">
+    <div class="hd"><div class="eyebrow">Areas we cover</div><h2>Movers in ${nat?n+' suburbs and towns':n+' and nearby areas'}</h2><p>Choose your area and we start your quote from there.</p></div>
+    <div class="areas">${l.areaNotes.map(a=>`<button type="button" class="area" data-area="${esc(a[0])}"><div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div><i>${ARW}</i></button>`).join('')}</div>
+    <p class="note">Is your area not listed? Call 022 001 0989 and we will confirm it.</p>
+  </div></section>
+
+  <section class="sec tint"><div class="in">
+    <div class="hd center"><div class="eyebrow">Client reviews</div><h2>What our <span class="ell">clients${ELL}</span> say</h2></div>
+    <div class="g3">${(nat?REVN:REVL).map(r=>`<figure class="rev"><div class="stars">${STAR.repeat(5)}</div><blockquote>${esc(r.q)}</blockquote><figcaption><b>${esc(r.n)}</b><span>${esc(r.r)}</span></figcaption></figure>`).join('')}</div>
+  </div></section>
+
+  <section class="sec"><div class="in">
+    <div class="pcard pwide"><div><div class="eyebrow">Your price</div><h2>What affects the cost of a move ${nat?'to or from':'in'} ${n}?</h2></div>
+      <ul class="facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+    <div class="divd" aria-hidden="true"></div>
+  </div></section>
+
+  <section class="sec tint"><div class="in">
+    <div class="hd"><div class="eyebrow">Planning your move</div><h2>Three tips for your ${n} relocation</h2></div>
+    <div class="g3">${l.tips.map((t,k)=>`<div class="cardx">${ic(['pin','clock','tag'][k])}<h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join('')}</div>
+  </div></section>
+
+  <section class="bandwrap" style="padding-block:80px 0"><div class="in"><div class="band"><div class="bt"><div class="eyebrow">Ready when you are</div><h2>Start your relocation${SPK}</h2><p>Complete your inventory online and receive your quote in minutes. Book online and enjoy 6% off your move.</p><div class="cta"><a class="btn" href="${QUOTE}" target="_blank" rel="noopener">Calculate my move ${A}</a><a class="btn line" href="tel:0220010989">Speak to a consultant</a></div></div><img src="${BOXES}" alt="" aria-hidden="true"></div></div></section>
+
+  <section class="sec"><div class="in">
+    <div class="hd center"><div class="eyebrow">FAQs</div><h2>Frequently asked questions</h2><p>Answers to common questions about moving ${nat?'to and from':'in'} ${n}.</p></div>
+    <div class="faqs faqw">${l.faq.map((x,k)=>`<details${k===0?' open':''}><summary><span>${esc(x[0])}</span><i></i></summary><p>${esc(x[1])}</p></details>`).join('')}</div>
+  </div></section>
+
+  <section class="sec tint" id="routes"><div class="in">
+    <div class="hd"><div class="eyebrow">Our routes</div><h2>${nat?'Moving within the Western Cape?':'Moving further than '+n+'?'}</h2><p>${nat?'We also run local relocations across the Western Cape.':'We run long-distance relocations from '+n+' to cities across South Africa.'}</p></div>
+    <div class="rt">${rt}</div>
+  </div></section>`;
+  selOpt('shared');
+  if(CARRAF)clearInterval(CARRAF);
+  const car=$('car');
+  if(car){
+    const base=[...car.children];
+    base.forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('a').forEach(x=>x.tabIndex=-1);car.appendChild(k)});
+    const half=()=>car.children[base.length].offsetLeft-car.children[0].offsetLeft;
+    const step=()=>car.children[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(car).columnGap)||0);
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused=false,timer=0;
+    car.scrollLeft=half();
+    /* d=-1 slides the row to the right (shows the previous card), d=1 to the left */
+    const adv=d=>{const h=half(),s=step();if(d<0&&car.scrollLeft-s<0)car.scrollLeft+=h;if(d>0&&car.scrollLeft+s>2*h-car.clientWidth)car.scrollLeft-=h;car.scrollBy({left:d*s,behavior:'smooth'})};
+    const hold=ms=>{paused=true;clearTimeout(timer);if(ms)timer=setTimeout(()=>{paused=false},ms)};
+    $('snext').onclick=()=>{hold(5000);adv(1)};$('sprev').onclick=()=>{hold(5000);adv(-1)};
+    car.addEventListener('mouseenter',()=>hold(0));car.addEventListener('mouseleave',()=>hold(1000));
+    car.addEventListener('focusin',()=>hold(0));car.addEventListener('focusout',()=>hold(1000));
+    car.addEventListener('touchstart',()=>hold(0),{passive:true});car.addEventListener('touchend',()=>hold(4000),{passive:true});
+    if(!reduce)CARRAF=setInterval(()=>{if(!paused&&!document.hidden)adv(-1)},SLIDE_MS);
+  }
+  document.querySelectorAll('#page form[data-form]').forEach(f=>f.addEventListener('submit',async e=>{
+    e.preventDefault();const s=f.querySelector('.status'),d=Object.fromEntries(new FormData(f));if(d._gotcha)return;
+    s.hidden=false;s.textContent='Sending...';
+    try{const r=await sendForm({...d,_subject:`New quote request: ${l.name}`});
+      if(r.preview)s.textContent=`Design preview only${d.name?', '+d.name:''}: nothing was sent. Add your Formspree link in the settings and this form sends the request to your inbox.`;
+      else if(r.ok){s.textContent=`Thank you${d.name?', '+d.name:''}. We have your request and will be in touch shortly.`;f.reset()}
+      else throw 0}catch(_){s.textContent='Sorry, that did not send. Please call 022 001 0989 or WhatsApp us.'}}));
+}
+$('nlform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,s=$('nlstatus'),d=Object.fromEntries(new FormData(f));if(d._gotcha)return;s.hidden=false;s.textContent='Sending...';
+  try{const r=await sendForm({email:d.email,type:'Newsletter signup',_subject:'New newsletter signup'});
+    if(r.preview)s.textContent='Design preview only: nothing was sent. Add your Formspree link in the settings and this form works.';
+    else if(r.ok){s.textContent='Thank you. You are subscribed.';f.reset()}else throw 0}catch(_){s.textContent='Sorry, that did not send. Please try again.'}});
+if(!BASE)window.addEventListener('hashchange',()=>{closeMenus();render();window.scrollTo(0,0)});
+render();

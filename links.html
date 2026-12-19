@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Page links</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="assets/site.css"></head>
+<body><main><section class="sec"><div class="in"><div class="hd"><div class="eyebrow">For Webflow</div><h2>Your page links</h2><p>Copy a link and paste it into the matching menu item or button in Webflow.</p></div>
+<button class="btn dk" id="all" type="button">Copy all links</button><div id="list" style="margin-top:26px;display:grid;gap:12px"></div></div></section></main>
+<script src="assets/data.js"></script>
+<script>
+const list=document.getElementById('list');
+const rows=LOC.map(l=>({n:l.name,k:l.kind,u:new URL(l.id+'/',location.href).href}));
+list.innerHTML=['Local','National'].map(k=>'<h3 style="margin:18px 0 0">'+k+' routes</h3>'+rows.filter(r=>r.k===k).map(r=>'<div class="area" style="cursor:default"><div><b>'+r.n+'</b><span>'+r.u+'</span></div><button class="btn dk" type="button" data-u="'+r.u+'" style="min-height:44px;padding:0 18px;font-size:16px">Copy</button></div>').join('')).join('');
+async function cp(t,b){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1500)}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)cp(b.dataset.u,b)});
+document.getElementById('all').onclick=e=>cp(rows.map(r=>r.n+': '+r.u).join('\n'),e.target);
+</script></body></html>

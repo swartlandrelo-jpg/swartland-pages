@@ -128,11 +128,6 @@ function render(){
     <div style="text-align:center;margin-top:44px"><a class="btn outl" href="#quote" data-go="quote">View all services</a></div>
   </div></section>
 
-  <section class="sec tint" id="options"><div class="in">
-    <div class="hd center"><div class="eyebrow">Choose how you move</div><h2>Your relocation, <span class="ell">your way${ELL}</span></h2><p>Pick the option that suits your timeline.</p></div>
-    <div class="opt"><div class="tabs" role="tablist" aria-label="Load options">${OPT.map(o=>`<button type="button" role="tab" class="tab" data-opt="${o.id}" aria-selected="false">${o.tab}</button>`).join('')}</div><div class="panel" id="optpanel" role="tabpanel"></div></div>
-  </div></section>
-
   <section class="ben"><div class="in"><div class="bpanel">
     <div class="eyebrow">Experience the difference</div><h2>Our Benefits</h2>
     <div class="bgrid">
@@ -149,6 +144,11 @@ function render(){
       <div class="pc"><span class="ci" style="background:#76b5ff;margin:0 auto 22px;width:70px;height:70px"><svg viewBox="0 0 24 24" style="stroke:#fff">${ICO.cal}</svg></span><h3>2. Confirm Booking</h3><p>Choose your date${nat?' and load option':''}, and we confirm every detail of your relocation.</p></div>
       <div class="pc"><span class="ci" style="background:#ffc531;margin:0 auto 22px;width:70px;height:70px"><svg viewBox="0 0 24 24" style="stroke:#fff">${ICO.truck}</svg></span><h3>3. Moving Day</h3><p>${proc3}</p></div>
     </div>
+  </div></section>
+
+  <section class="sec" id="options"><div class="in">
+    <div class="hd center"><div class="eyebrow">Choose how you move</div><h2>Your relocation, <span class="ell">your way${ELL}</span></h2><p>Pick the option that suits your timeline.</p></div>
+    <div class="opt"><div class="tabs" role="tablist" aria-label="Load options">${OPT.map(o=>`<button type="button" role="tab" class="tab" data-opt="${o.id}" aria-selected="false">${o.tab}</button>`).join('')}</div><div class="panel" id="optpanel" role="tabpanel"></div></div>
   </div></section>
 
   <section class="sec"><div class="in">

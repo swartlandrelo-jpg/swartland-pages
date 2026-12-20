@@ -57,12 +57,12 @@ function hidden(l){
 }
 let CARRAF=0;const SLIDE_MS=3000; /* wait between slides, in milliseconds */
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.200 5.900 20.600l1.400-6.800L2.200 9.100l6.900-.8z"/></svg>';
-const REVL=[{q:'Packing, loading and unpacking were handled so carefully that not a single glass broke. The team was on time, friendly and tidy.',n:'Lize van der Merwe',r:'Durbanville'},{q:'We relocated our office over a weekend and opened on Monday as normal. Clear communication from the quote to the very last desk.',n:'Sipho Khumalo',r:'Bellville'},{q:'Our estate has strict moving rules and Swartland sorted everything out beforehand. It was the calmest move we have ever had.',n:'Michael Jacobs',r:'Somerset West'}];
-const REVN=[{q:'Moving from Cape Town to Johannesburg felt daunting, but we knew where our furniture was the whole way. It arrived within the week, in perfect condition.',n:'Thandi Mokoena',r:'Sandton, Johannesburg'},{q:'They transported our bakkie and our furniture together, and everything arrived on schedule. I would use them again without hesitation.',n:'Pieter Steyn',r:'Gqeberha'},{q:'Honest advice on shared versus dedicated load saved us a lot of stress, and the whole move went exactly as planned.',n:'Anri Botha',r:'Umhlanga, Durban'}];
+const REVL=[{q:'Packing and loading were so careful that not a single glass broke. The team was on time, friendly and tidy.',n:'Lize van der Merwe',r:'Durbanville'},{q:'We relocated our office over a weekend and opened on Monday as normal. Clear communication from quote to last desk.',n:'Sipho Khumalo',r:'Bellville'},{q:'Our estate has strict moving rules and Swartland sorted it all beforehand. The calmest, safest move we have had.',n:'Michael Jacobs',r:'Somerset West'}];
+const REVN=[{q:'Moving to Johannesburg felt daunting, but we always knew where our furniture was. It arrived in perfect condition.',n:'Thandi Mokoena',r:'Sandton, Johannesburg'},{q:'They moved our bakkie and our furniture together, and everything arrived safe and on schedule. Highly recommended.',n:'Pieter Steyn',r:'Gqeberha'},{q:'Honest advice on shared versus dedicated load saved us a lot of stress. Everything arrived exactly as it left.',n:'Anri Botha',r:'Umhlanga, Durban'}];
 const OPT=[
  {id:'shared',tab:'Shared load',tag:'Most cost effective',h:'Shared load',p:'Your furniture travels on a scheduled route alongside other clients\u2019 goods. It is the more cost effective option, and the trade-off is a slower delivery than a dedicated truck.',pts:[['More cost effective','You share the truck, so you share the cost.'],['Slower delivery','Your goods travel on a scheduled route with other loads.'],['Best for smaller moves','Ideal for flats, smaller homes and part-loads with flexible dates.']]},
- {id:'dedicated',tab:'Dedicated load',tag:'Fastest option',h:'Dedicated load',p:'A truck loaded with your goods only, from collection to delivery. It is faster than a shared load because there are no other stops, and it is planned around your dates.',pts:[['Faster delivery','No other clients\u2019 goods to collect or drop off along the way.'],['Only your goods','Your furniture is not shared with anyone else.'],['Best for larger moves','Suited to larger homes, offices and commercial relocations.']]},
- {id:'vehicle',tab:'Vehicles',tag:'Long-distance routes',h:'Vehicle transport',p:'Send your vehicle with the rest of your relocation on our long-distance routes. Choose how it is collected and delivered.',chips:['Cars','Bakkies','Motorbikes','Caravans','Trailers','And more'],depots:['Cape Town (Bellville South)','Durban (Umbogintwini)','Johannesburg (Kaalfontein)','Gqeberha (Port Elizabeth)'],pts:[['Door to door','Collected from your address and delivered to your new one.'],['Depot to depot','Self-drop your vehicle at one of our depots and self-collect it from another at your destination.'],['Dealership to dealership','Moved between dealerships when you are buying or selling.']]}];
+ {id:'dedicated',tab:'Dedicated load',tag:'Fastest option',h:'Dedicated load',p:'A truck loaded with your goods only, from collection to delivery. It is faster than a shared load because there are no other stops, and it is planned around your dates.',pts:[['Faster delivery','No other clients\u2019 goods to collect or drop off along the way.'],['Only your goods','Your furniture is not shared with anyone else.'],['Best for larger moves','Suited to larger homes, offices and commercial relocations.']]}];
+const VEH={p:'Your vehicle is collected, secured and delivered with the same care as your furniture. Choose the option that suits you.',chips:['Cars','Bakkies','Motorbikes','Caravans','Trailers','And more'],dn:'Vehicles may be self-dropped or self-collected at our depots in the major provinces.',depots:['Cape Town (Bellville South)','Durban (Umbogintwini)','Johannesburg (Kaalfontein)','Gqeberha (Port Elizabeth)'],pts:[['Door to door','Collected from your address and delivered to your new one.'],['Depot to depot','Self-drop your vehicle at one of our depots and self-collect it from another at your destination.'],['Dealership to dealership','Moved between dealerships when you are buying or selling.']]};
 function selOpt(id){
   const o=OPT.find(x=>x.id===id)||OPT[0],p=$('optpanel');if(!p)return;
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.opt===o.id)));
@@ -83,10 +83,10 @@ function render(){
   const keyw=long?`<span class="sq">${n}</span>`:`<span class="ell">${n}${ELL}</span>`;
   const h1=`Furniture Removals ${nat?'to and from':'in'} ${keyw}${SPK}`;
   const A=ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"');
-  const lede=nat?`Moving between the Western Cape and ${n}? We plan the route, confirm your dates and keep you updated, typically in 5 to 7 working days.`:`Packed with care and delivered on your date. We plan every detail of your move so you can simply settle in.`;
+  const lede=nat?`Moving between the Western Cape and ${n}? Your furniture is wrapped, secured and looked after from collection to delivery, and we keep you updated all the way.`:`Your belongings, handled with care from the first box to the last. We plan every detail so your things arrive safe and you can simply settle in.`;
   const checks=nat?['Shared or dedicated load furniture removals','Vehicle transport for cars, bakkies, bikes and caravans','Packing, unpacking and storage available']:['Homes, flats, offices and businesses','Packing, unpacking and storage available','Upload your inventory online, or send our manual form'];
   const floatT=nat?'Homes, offices and vehicles':'Homes, offices and businesses';
-  const floatP=nat?'Shared or dedicated load, delivered in 5 to 7 working days.':'Packed, protected and delivered on the day you choose.';
+  const floatP=nat?'Wrapped, secured and looked after all the way.':'Packed, protected and delivered on the day you choose.';
   const qbar=`<form class="qbar" id="quote" data-form="quick" aria-labelledby="qh">
      <h2 id="qh">Get your ${n} moving quote</h2>
      <div><label class="f" for="q_name">Your name</label><input id="q_name" name="name" required autocomplete="name"></div>
@@ -97,12 +97,12 @@ function render(){
      <button class="btn" type="submit">Get my quote</button>
      ${hidden(l)}<div class="status" role="status" hidden style="grid-column:1/-1"></div></form>`;
   const extra=esc(l.extra);
-  const tiles=nat?[['Typical transit','5 to 7 working days'],['Furniture removals','Shared or dedicated load'],['Vehicle transport','Door to door, depot to depot or dealership']]:[['We relocate','Homes, flats, offices and businesses'],['Packing','Full or partial, your choice'],['Storage','For when your dates do not line up']];
+  const tiles=nat?[['Your belongings','Wrapped, padded and secured'],['Furniture removals','Shared or dedicated load'],['Vehicle transport','Door to door, depot to depot or dealership']]:[['We relocate','Homes, flats, offices and businesses'],['Packing','Full or partial, your choice'],['Storage','For when your dates do not line up']];
   const nearby=nat?names('Local'):names('National');
   const rt=nearby.map(x=>`<a href="${U(x.id)}"><span>${nat?'Movers in':'Movers to'} ${esc(x.name)}</span>${ARW}</a>`).join('');
-  const SV=[['lpin','Local Moves','Moving nearby? We\u2019ll handle your move.','#12294d'],['route','National Moves','Moving provinces? We manage every step.','#76b5ff'],['omove','Office Relocations','Moving offices? We coordinate it all.','#ffc531'],['pack','Packing Services','We pack furniture, goods and valuables.','#12294d'],['vcar','Vehicle Transport','Cars and bikes moved with care.','#76b5ff'],['paw','Pet Transport','Pets travel safely to their new home.','#0a84ff'],['wh','Storage Solutions','Need to store your things? We can help.','#ffc531']];
+  const SV=[['lpin','Local Moves','Moving nearby? We pack and deliver your belongings with care.','#12294d'],['route','National Moves','Moving provinces? We look after your belongings all the way.','#76b5ff'],['omove','Office Relocations','Moving offices? Your desks, files and equipment arrive safe.','#ffc531'],['pack','Packing Services','Careful packing for your furniture, glassware and valuables.','#12294d'],['paw','Pet Transport','Moving with pets? They travel safely to their new home.','#0a84ff'],['wh','Storage Solutions','Need storage? We keep your things safe until you are ready.','#ffc531']];
   const facts=nat?['What you are moving, by volume or number of rooms','Shared or dedicated load','Access at both ends: stairs, lifts and parking','Extras such as packing, storage and vehicle transport','Your collection and delivery dates']:['What you are moving, by volume or number of rooms','Whether it is a home, an office or a business','Access at both addresses: stairs, lifts and parking','Packing, unpacking and storage','Your moving date: month-end and weekends are busiest'];
-  const proc3=nat?'We collect, transport and deliver, and keep you informed along the way. Long-distance relocations typically take 5 to 7 working days.':'We handle the loading, transport and delivery, so you can focus on settling in.';
+  const proc3=nat?'Your belongings are wrapped, loaded and delivered with care, and we keep you updated along the way.':'Your belongings are wrapped, loaded and delivered with care, so you can focus on settling in.';
   $('page').innerHTML=`
   <section class="hero"><div class="in hin">
     <div>
@@ -121,22 +121,6 @@ function render(){
     <div class="tiles">${tiles.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
   </div></section>
 
-  <section class="sec" style="padding-top:24px"><div class="in">
-    <div class="svh"><div><div class="eyebrow">Built around you</div><h2>Our <span class="ell">services${ELL}</span></h2><p>One move. Everything organised.</p></div>
-      <div class="arrows"><button type="button" class="arr pv" id="sprev" aria-label="Previous services">${ARW}</button><button type="button" class="arr nx" id="snext" aria-label="Next services">${ARW}</button></div></div>
-    <div class="car" id="car" tabindex="0" role="region" aria-label="Our services">${SV.map(s=>`<div class="sv"><div class="svc"><span class="ci" style="background:${s[3]}">${svgi(s[0])}</span><div><h3>${s[1]}</h3><p>${s[2]}</p><a class="more" href="#quote" data-go="quote">View more ${CHEV}</a></div></div></div>`).join('')}</div>
-    <div style="text-align:center;margin-top:44px"><a class="btn outl" href="#quote" data-go="quote">View all services</a></div>
-  </div></section>
-
-  <section class="ben"><div class="in"><div class="bpanel">
-    <div class="eyebrow">Experience the difference</div><h2>Our Benefits</h2>
-    <div class="bgrid">
-      <div class="bi"><span class="ci" style="background:#ffc531">${svgi('truck')}</span><div><h3>Nationwide Coverage</h3><p>Reliable home and business moves from the Western Cape to cities across South Africa.</p></div></div>
-      <div class="bi"><span class="ci" style="background:#76b5ff">${svgi('clock')}</span><div><h3>Full-Service Relocations</h3><p>From packing and storage to vehicle and pet transport, everything for your relocation.</p></div></div>
-      <div class="bi"><span class="ci" style="background:#76b5ff">${svgi('phone')}</span><div><h3>Personal Support</h3><p>A dedicated contact from first enquiry to final delivery, keeping you informed.</p></div></div>
-    </div>
-  </div></div></section>
-
   <section class="sec tint" style="overflow:hidden"><div class="in">
     <div class="top"><div class="hd"><div class="eyebrow">How it works</div><h2>Our <span class="ell">process${ELL}</span></h2><p>Your relocation, simplified into three clear steps.</p></div><a class="btn dk" href="#quote" data-go="quote">Request a callback ${A}</a></div>
     <div class="proc">
@@ -151,11 +135,14 @@ function render(){
     <div class="opt"><div class="tabs" role="tablist" aria-label="Load options">${OPT.map(o=>`<button type="button" role="tab" class="tab" data-opt="${o.id}" aria-selected="false">${o.tab}</button>`).join('')}</div><div class="panel" id="optpanel" role="tabpanel"></div></div>
   </div></section>
 
-  <section class="sec"><div class="in">
-    <div class="hd"><div class="eyebrow">Areas we cover</div><h2>Movers in ${nat?n+' suburbs and towns':n+' and nearby areas'}</h2><p>Choose your area and we start your quote from there.</p></div>
-    <div class="areas">${l.areaNotes.map(a=>`<button type="button" class="area" data-area="${esc(a[0])}"><div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div><i>${ARW}</i></button>`).join('')}</div>
-    <p class="note">Is your area not listed? Call 022 001 0989 and we will confirm it.</p>
-  </div></section>
+  <section class="ben"><div class="in"><div class="bpanel">
+    <div class="eyebrow">Experience the difference</div><h2>Our Benefits</h2>
+    <div class="bgrid">
+      <div class="bi"><span class="ci" style="background:#ffc531">${svgi('pack')}</span><div><h3>Careful Handling</h3><p>Every item is wrapped, padded and secured so your belongings arrive in the same condition they left.</p></div></div>
+      <div class="bi"><span class="ci" style="background:#76b5ff">${svgi('clock')}</span><div><h3>Full-Service Relocations</h3><p>From packing and storage to vehicle and pet transport, everything for your relocation, in one place.</p></div></div>
+      <div class="bi"><span class="ci" style="background:#76b5ff">${svgi('phone')}</span><div><h3>Personal Support</h3><p>A dedicated contact from first enquiry to final delivery, so you always know where your move stands.</p></div></div>
+    </div>
+  </div></div></section>
 
   <section class="sec tint"><div class="in">
     <div class="hd center"><div class="eyebrow">Client reviews</div><h2>What our <span class="ell">clients${ELL}</span> say</h2></div>
@@ -163,12 +150,30 @@ function render(){
   </div></section>
 
   <section class="sec"><div class="in">
+    <div class="hd"><div class="eyebrow">Built around you</div><h2>Our <span class="ell">services${ELL}</span></h2><p>One move. Everything organised.</p></div>
+    <div class="sg">${SV.map(s=>`<div class="svc"><span class="ci" style="background:${s[3]}">${svgi(s[0])}</span><div><h3>${s[1]}</h3><p>${s[2]}</p><a class="more" href="#quote" data-go="quote">View more ${CHEV}</a></div></div>`).join('')}</div>
+    <div style="text-align:center;margin-top:44px"><a class="btn outl" href="#quote" data-go="quote">View all services</a></div>
+  </div></section>
+
+  <section class="sec tint" id="vehicle"><div class="in">
+    <div class="hd center"><div class="eyebrow">Vehicle transport</div><h2>Your vehicle, <span class="ell">looked after${ELL}</span> too</h2><p>Send your car, bakkie, bike or caravan with the rest of your relocation.</p></div>
+    <div class="panel vpanel"><div><span class="ptag">Long-distance routes</span><p class="vlead">${VEH.p}</p><div class="chips">${VEH.chips.map(c=>`<span>${c}</span>`).join('')}</div><div class="dep"><b>Depot locations</b><small>${VEH.dn}</small><div class="chips">${VEH.depots.map(c=>`<span>${c}</span>`).join('')}</div></div><a class="btn dk" href="#quote" data-go="quote">Get a quote ${ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"')}</a></div>
+    <ul class="pts">${VEH.pts.map(p=>`<li><div><b>${p[0]}</b>${p[1]}</div></li>`).join('')}</ul></div>
+  </div></section>
+
+  <section class="sec"><div class="in">
+    <div class="hd"><div class="eyebrow">Areas we cover</div><h2>Movers in ${nat?n+' suburbs and towns':n+' and nearby areas'}</h2><p>Choose your area and we start your quote from there.</p></div>
+    <div class="areas">${l.areaNotes.map(a=>`<button type="button" class="area" data-area="${esc(a[0])}"><div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div><i>${ARW}</i></button>`).join('')}</div>
+    <p class="note">Is your area not listed? Call 022 001 0989 and we will confirm it.</p>
+  </div></section>
+
+  <section class="sec tint"><div class="in">
     <div class="pcard pwide"><div><div class="eyebrow">Your price</div><h2>What affects the cost of a move ${nat?'to or from':'in'} ${n}?</h2></div>
       <ul class="facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul></div>
     <div class="divd" aria-hidden="true"></div>
   </div></section>
 
-  <section class="sec tint"><div class="in">
+  <section class="sec"><div class="in">
     <div class="hd"><div class="eyebrow">Planning your move</div><h2>Three tips for your ${n} relocation</h2></div>
     <div class="g3">${l.tips.map((t,k)=>`<div class="cardx">${ic(['pin','clock','tag'][k])}<h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join('')}</div>
   </div></section>
@@ -185,25 +190,6 @@ function render(){
     <div class="rt">${rt}</div>
   </div></section>`;
   selOpt('shared');
-  if(CARRAF)clearInterval(CARRAF);
-  const car=$('car');
-  if(car){
-    const base=[...car.children];
-    base.forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('a').forEach(x=>x.tabIndex=-1);car.appendChild(k)});
-    const half=()=>car.children[base.length].offsetLeft-car.children[0].offsetLeft;
-    const step=()=>car.children[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(car).columnGap)||0);
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let paused=false,timer=0;
-    car.scrollLeft=half();
-    /* d=-1 slides the row to the right (shows the previous card), d=1 to the left */
-    const adv=d=>{const h=half(),s=step();if(d<0&&car.scrollLeft-s<0)car.scrollLeft+=h;if(d>0&&car.scrollLeft+s>2*h-car.clientWidth)car.scrollLeft-=h;car.scrollBy({left:d*s,behavior:'smooth'})};
-    const hold=ms=>{paused=true;clearTimeout(timer);if(ms)timer=setTimeout(()=>{paused=false},ms)};
-    $('snext').onclick=()=>{hold(5000);adv(1)};$('sprev').onclick=()=>{hold(5000);adv(-1)};
-    car.addEventListener('mouseenter',()=>hold(0));car.addEventListener('mouseleave',()=>hold(1000));
-    car.addEventListener('focusin',()=>hold(0));car.addEventListener('focusout',()=>hold(1000));
-    car.addEventListener('touchstart',()=>hold(0),{passive:true});car.addEventListener('touchend',()=>hold(4000),{passive:true});
-    if(!reduce)CARRAF=setInterval(()=>{if(!paused&&!document.hidden)adv(-1)},SLIDE_MS);
-  }
   document.querySelectorAll('#page form[data-form]').forEach(f=>f.addEventListener('submit',async e=>{
     e.preventDefault();const s=f.querySelector('.status'),d=Object.fromEntries(new FormData(f));if(d._gotcha)return;
     s.hidden=false;s.textContent='Sending...';

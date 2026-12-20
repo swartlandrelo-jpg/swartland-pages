@@ -35,7 +35,8 @@ function names(k){return LOC.filter(l=>l.kind===k)}
 function menus(cur){
   const mk=k=>names(k).map(l=>`<a href="${U(l.id)}"${l.id===cur?' aria-current="true"':''}>${esc(l.name)}</a>`).join('');
   $('dl').innerHTML=mk('Local');$('dn').innerHTML=mk('National');$('ml').innerHTML=mk('Local');$('mn').innerHTML=mk('National');
-  const fl=k=>names(k).map(l=>`<a href="${U(l.id)}">${esc(l.name)}</a>`).join('');
+  const ftl=k=>names(k).map(l=>`<a href="${U(l.id)}">${k==='Local'?'Movers in':'Movers to'} ${esc(l.name)}</a>`).join('');
+  $('ftl').innerHTML=ftl('Local');$('ftn').innerHTML=ftl('National');
 }
 function closeMenus(){$('drop').hidden=true;$('routesBtn').setAttribute('aria-expanded','false');$('nav').classList.remove('open');$('burger').setAttribute('aria-expanded','false')}
 $('routesBtn').addEventListener('click',e=>{e.stopPropagation();const o=$('drop').hidden;$('drop').hidden=!o;$('routesBtn').setAttribute('aria-expanded',String(o))});
@@ -100,7 +101,13 @@ function render(){
   const tiles=nat?[['Your belongings','Wrapped, padded and secured'],['Furniture removals','Shared or dedicated load'],['Vehicle transport','Door to door, depot to depot or dealership']]:[['We relocate','Homes, flats, offices and businesses'],['Packing','Full or partial, your choice'],['Storage','For when your dates do not line up']];
   const nearby=nat?names('Local'):names('National');
   const rt=nearby.map(x=>`<a href="${U(x.id)}"><span>${nat?'Movers in':'Movers to'} ${esc(x.name)}</span>${ARW}</a>`).join('');
-  const SV=[['lpin','Local Moves','Moving nearby? We pack and deliver your belongings with care.','#12294d'],['route','National Moves','Moving provinces? We look after your belongings all the way.','#76b5ff'],['omove','Office Relocations','Moving offices? Your desks, files and equipment arrive safe.','#ffc531'],['pack','Packing Services','Careful packing for your furniture, glassware and valuables.','#12294d'],['paw','Pet Transport','Moving with pets? They travel safely to their new home.','#0a84ff'],['wh','Storage Solutions','Need storage? We keep your things safe until you are ready.','#ffc531']];
+  const SV=[
+   ['lpin','Local Moves','Moving across town or within the Western Cape? Your furniture is wrapped, protected and carried in with care, then set down where you want it.','#12294d',['Homes, flats and townhouses','Furniture wrapped and padded','Placed where you want it','Packing and storage on request']],
+   ['route','National Moves','Moving provinces? Choose a shared load to save or a dedicated load to arrive sooner, and your belongings are looked after from door to door.','#76b5ff',['Shared load: more cost effective','Dedicated load: faster delivery','Collection and delivery dates confirmed','Updates along the way']],
+   ['omove','Office Relocations','Moving your business? Desks, files, equipment and stock are packed, protected and moved to a plan that keeps your downtime short.','#ffc531',['Planned around your trading hours','Desks, files and IT equipment protected','A clear plan before the day','Packing and storage on request']],
+   ['pack','Packing Services','Let us pack for you. Furniture, glassware, ornaments and valuables are wrapped and boxed so that they arrive safe and in one piece.','#12294d',['Full or partial packing','Glassware and fragile items','Unpacking available','Or pack yourself and we load the boxes']],
+   ['paw','Pet Transport','Your pets are part of the family. We help them travel safely and comfortably to your new home, so that everyone arrives together.','#0a84ff',['Safe, comfortable transport','Planned alongside your move','Tailored to your pet\u2019s needs','Quoted with the rest of your move']],
+   ['wh','Storage Solutions','Moving out before your new home is ready? Your belongings are stored safely and delivered to you on the day that suits you best.','#ffc531',['Bridges gaps in your dates','Belongings kept safe until delivery','Delivered when you are ready','Added to the same quote']]];
   const facts=nat?['What you are moving, by volume or number of rooms','Shared or dedicated load','Access at both ends: stairs, lifts and parking','Extras such as packing, storage and vehicle transport','Your collection and delivery dates']:['What you are moving, by volume or number of rooms','Whether it is a home, an office or a business','Access at both addresses: stairs, lifts and parking','Packing, unpacking and storage','Your moving date: month-end and weekends are busiest'];
   const proc3=nat?'Your belongings are wrapped, loaded and delivered with care, and we keep you updated along the way.':'Your belongings are wrapped, loaded and delivered with care, so you can focus on settling in.';
   $('page').innerHTML=`
@@ -149,10 +156,10 @@ function render(){
     <div class="g3">${(nat?REVN:REVL).map(r=>`<figure class="rev"><div class="stars">${STAR.repeat(5)}</div><blockquote>${esc(r.q)}</blockquote><figcaption><b>${esc(r.n)}</b><span>${esc(r.r)}</span></figcaption></figure>`).join('')}</div>
   </div></section>
 
-  <section class="sec"><div class="in">
-    <div class="hd"><div class="eyebrow">Built around you</div><h2>Our <span class="ell">services${ELL}</span></h2><p>One move. Everything organised.</p></div>
-    <div class="sg">${SV.map(s=>`<div class="svc"><span class="ci" style="background:${s[3]}">${svgi(s[0])}</span><div><h3>${s[1]}</h3><p>${s[2]}</p><a class="more" href="#quote" data-go="quote">View more ${CHEV}</a></div></div>`).join('')}</div>
-    <div style="text-align:center;margin-top:44px"><a class="btn outl" href="#quote" data-go="quote">View all services</a></div>
+  <section class="reveal" id="services"><div class="in">
+    <div class="rvh rvl"><div class="eyebrow">Everything your move needs</div><h2>Our <span class="ell">services${ELL}</span></h2><p>You have seen how we look after your belongings. Here is everything we can do for your move.</p></div>
+    <div class="rg">${SV.map((s,k)=>`<article class="rc rvl" style="--d:${(k%2)*.12}s"><div class="rtop"><span class="ci" style="background:${s[3]}">${svgi(s[0])}</span><span class="rn">0${k+1}</span></div><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[4].map(x=>`<li>${x}</li>`).join('')}</ul><a class="more" href="#quote" data-go="quote">Get a quote ${CHEV}</a></article>`).join('')}</div>
+    <div class="rvl" style="text-align:center;margin-top:48px"><a class="btn" href="#quote" data-go="quote">Request your quote ${ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"')}</a></div>
   </div></section>
 
   <section class="sec tint" id="vehicle"><div class="in">
@@ -189,7 +196,10 @@ function render(){
     <div class="hd"><div class="eyebrow">Our routes</div><h2>${nat?'Moving within the Western Cape?':'Moving further than '+n+'?'}</h2><p>${nat?'We also run local relocations across the Western Cape.':'We run long-distance relocations from '+n+' to cities across South Africa.'}</p></div>
     <div class="rt">${rt}</div>
   </div></section>`;
-  selOpt('shared');
+    selOpt('shared');
+  document.documentElement.classList.remove('anim');
+  const rv=[...document.querySelectorAll('.rvl')];
+  if(rv.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});rv.forEach(x=>io.observe(x))}
   document.querySelectorAll('#page form[data-form]').forEach(f=>f.addEventListener('submit',async e=>{
     e.preventDefault();const s=f.querySelector('.status'),d=Object.fromEntries(new FormData(f));if(d._gotcha)return;
     s.hidden=false;s.textContent='Sending...';

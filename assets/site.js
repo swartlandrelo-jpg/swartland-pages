@@ -89,7 +89,7 @@ function render(){
   const floatT=nat?'Homes, offices and vehicles':'Homes, offices and businesses';
   const floatP=nat?'Wrapped, secured and looked after all the way.':'Packed, protected and delivered on the day you choose.';
   const qbar=`<form class="qbar" id="quote" data-form="quick" aria-labelledby="qh">
-     <h2 id="qh">Get your ${n} moving quote</h2>
+     <h2 id="qh">Get your ${n} moving quote</h2><p class="qs">Tell us about your move. It takes less than a minute.</p>
      <div><label class="f" for="q_name">Your name</label><input id="q_name" name="name" required autocomplete="name"></div>
      <div><label class="f" for="q_phone">Phone number</label><input id="q_phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
      <div><label class="f" for="q_what">What are you moving?</label><select id="q_what" name="moving" required><option value="" selected disabled>Please select</option><option>Home or flat</option><option>Office or business</option><option>Vehicle (car, bakkie, bike, caravan)</option><option>Home and vehicle</option><option>Storage only</option></select></div>

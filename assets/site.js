@@ -89,10 +89,9 @@ function render(){
   const floatT=nat?'Homes, offices and vehicles':'Homes, offices and businesses';
   const floatP=nat?'Wrapped, secured and looked after all the way.':'Packed, protected and delivered on the day you choose.';
   const qbar=`<form class="qbar" id="quote" data-form="quick" aria-labelledby="qh">
-     <h2 id="qh">Get your ${n} moving quote</h2><p class="qs">Tell us about your move. It takes less than a minute.</p>
+     <h2 id="qh">Get your ${n} moving quote</h2>
      <div><label class="f" for="q_name">Your name</label><input id="q_name" name="name" required autocomplete="name"></div>
      <div><label class="f" for="q_phone">Phone number</label><input id="q_phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
-     <div><label class="f" for="q_what">What are you moving?</label><select id="q_what" name="moving" required><option value="" selected disabled>Please select</option><option>Home or flat</option><option>Office or business</option><option>Vehicle (car, bakkie, bike, caravan)</option><option>Home and vehicle</option><option>Storage only</option></select></div>
      <div><label class="f" for="q_from">Moving from</label><input id="q_from" name="from" required placeholder="Suburb or town"></div>
      <div><label class="f" for="q_to">Moving to</label><input id="q_to" name="to" required placeholder="${nat?'Your new town':'Suburb or town'}"></div>
      <div><label class="f" for="q_date">Preferred date</label><input id="q_date" name="date" type="date"></div>
@@ -138,15 +137,10 @@ function render(){
     </div>
   </div></section>
 
-  <section class="sec" id="options"><div class="in">
-    <div class="hd center"><div class="eyebrow">Choose how you move</div><h2>Your relocation, <span class="ell">your way${ELL}</span></h2><p>Pick the option that suits your timeline.</p></div>
-    <div class="opt"><div class="tabs" role="tablist" aria-label="Load options">${OPT.map(o=>`<button type="button" role="tab" class="tab" data-opt="${o.id}" aria-selected="false">${o.tab}</button>`).join('')}</div><div class="panel" id="optpanel" role="tabpanel"></div></div>
-  </div></section>
-
   <section class="ben"><div class="in"><div class="bpanel">
     <div class="eyebrow">Experience the difference</div><h2>Our Benefits</h2>
     <div class="bgrid">
-      <div class="bi"><span class="ci" style="background:#ffc531">${svgi('pack')}</span><div><h3>Careful Handling</h3><p>Every item is wrapped, padded and secured so your belongings arrive in the same condition they left.</p></div></div>
+      <div class="bi"><span class="ci" style="background:#ffc531">${svgi('pack')}</span><div><h3>Careful Handling</h3><p>Every item is wrapped, padded and secured, and your move is covered by R100 000 goods in transit insurance.</p></div></div>
       <div class="bi"><span class="ci" style="background:#76b5ff">${svgi('clock')}</span><div><h3>Full-Service Relocations</h3><p>From packing and storage to vehicle and pet transport, everything for your relocation, in one place.</p></div></div>
       <div class="bi"><span class="ci" style="background:#76b5ff">${svgi('phone')}</span><div><h3>Personal Support</h3><p>A dedicated contact from first enquiry to final delivery, so you always know where your move stands.</p></div></div>
     </div>

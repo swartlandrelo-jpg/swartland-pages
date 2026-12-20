@@ -2,7 +2,7 @@
 const SETTINGS={
   SITE:'https://www.swartlandrelocations.co.za',   /* your main Webflow website */
   ABOUT_PATH:'/about', SERVICES_PATH:'/services',   /* where the About and Our Services menu items go on your Webflow site */
-  QUOTE:'https://swartland-relocations-online-quote.lovable.app/',
+  QUOTE:'https://swartlandrelo-jpg.github.io/online-moving-quote/',
   WA:'27220010989',                                 /* WhatsApp number: digits only, with country code */
   FORM_ENDPOINT:''                                  /* paste your Formspree form URL here so the quote forms really send */
 };
@@ -26,7 +26,7 @@ const ICO={home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1
 const svgi=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
 const ic=n=>`<span class="ico">${svgi(n)}</span>`;
 const SPK='<svg class="spk" viewBox="-40 -40 80 80" aria-hidden="true" fill="none" stroke="#ffc531" stroke-width="9" stroke-linecap="round"><path d="M-6 -22 L-16 -38"/><path d="M8 -20 L13 -40"/><path d="M-20 -2 L-38 -8"/></svg>';
-const ELL='<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M196 36 C190 8 120 2 70 6 C24 10 2 28 6 48 C10 68 60 78 110 74 C160 70 192 56 192 34 C192 20 170 12 140 8" fill="none" stroke="#ffc531" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+const ELL='<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M196 36 C190 8 120 2 70 6 C24 10 2 28 6 48 C10 68 60 78 110 74 C160 70 192 56 192 34 C192 20 170 12 140 8" fill="none" stroke="#ffc531" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
 const CURL='<svg class="arrow" viewBox="0 0 150 70" aria-hidden="true" fill="none" stroke="#ffc531" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 50 C30 22 60 12 90 22 C110 30 96 58 80 50 C62 40 80 14 112 12 L142 8 M124 0 L144 8 L130 24"/></svg>';
 const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 const SIZES=['1 bedroom or studio','2 bedrooms','3 bedrooms','4 bedrooms','5 or more bedrooms','Small office (1 to 5 desks)','Medium office (6 to 15 desks)','Large office (16+ desks)'];
@@ -92,6 +92,7 @@ function render(){
      <h2 id="qh">Get your ${n} moving quote</h2>
      <div><label class="f" for="q_name">Your name</label><input id="q_name" name="name" required autocomplete="name"></div>
      <div><label class="f" for="q_phone">Phone number</label><input id="q_phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
+     <div><label class="f" for="q_what">What are you moving?</label><select id="q_what" name="moving" required><option value="" selected disabled>Please select</option><option>Home or flat</option><option>Office or business</option><option>Vehicle (car, bakkie, bike, caravan)</option><option>Home and vehicle</option><option>Storage only</option></select></div>
      <div><label class="f" for="q_from">Moving from</label><input id="q_from" name="from" required placeholder="Suburb or town"></div>
      <div><label class="f" for="q_to">Moving to</label><input id="q_to" name="to" required placeholder="${nat?'Your new town':'Suburb or town'}"></div>
      <div><label class="f" for="q_date">Preferred date</label><input id="q_date" name="date" type="date"></div>
@@ -158,7 +159,7 @@ function render(){
 
   <section class="reveal" id="services"><div class="in">
     <div class="rvh rvl"><div class="eyebrow">Everything your move needs</div><h2>Our <span class="ell">services${ELL}</span></h2><p>You have seen how we look after your belongings. Here is everything we can do for your move.</p></div>
-    <div class="rg">${SV.map((s,k)=>`<article class="rc rvl" style="--d:${(k%2)*.12}s"><div class="rtop"><span class="ci" style="background:${s[3]}">${svgi(s[0])}</span><span class="rn">0${k+1}</span></div><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[4].map(x=>`<li>${x}</li>`).join('')}</ul><a class="more" href="#quote" data-go="quote">Get a quote ${CHEV}</a></article>`).join('')}</div>
+    <div class="rg">${SV.map((s,k)=>`<article class="rc rvl" style="--d:${(k%2)*.12}s"><div class="rtop"><span class="ci" style="background:${s[3]}">${svgi(s[0])}</span><span class="rn">0${k+1}</span></div><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[4].map(x=>`<li>${x}</li>`).join('')}</ul><a class="more" href="${SETTINGS.SITE+SETTINGS.SERVICES_PATH}">Learn more ${CHEV}</a></article>`).join('')}</div>
     <div class="rvl" style="text-align:center;margin-top:48px"><a class="btn" href="#quote" data-go="quote">Request your quote ${ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"')}</a></div>
   </div></section>
 

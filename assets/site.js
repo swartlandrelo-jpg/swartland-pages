@@ -67,7 +67,7 @@ const VEH={p:'Your vehicle is collected, secured and delivered with the same car
 function selOpt(id){
   const o=OPT.find(x=>x.id===id)||OPT[0],p=$('optpanel');if(!p)return;
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.opt===o.id)));
-  p.innerHTML=`<div><span class="ptag">${o.tag}</span><h3>${o.h}</h3><p>${o.p}</p>${o.chips?`<div class="chips">${o.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${o.depots?`<div class="dep"><b>Depot locations</b><small>Vehicles may be self-dropped or self-collected at our depots in the major provinces.</small><div class="chips">${o.depots.map(c=>`<span>${c}</span>`).join('')}</div></div>`:''}<a class="btn dk" href="#quote" data-go="quote">Get a quote ${ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"')}</a></div><ul class="pts">${o.pts.map(x=>`<li><div><b>${x[0]}</b>${x[1]}</div></li>`).join('')}</ul>`;
+  p.innerHTML=`<div><span class="ptag">${o.tag}</span><h3>${o.h}</h3><p>${o.p}</p>${o.chips?`<div class="chips">${o.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${o.depots?`<div class="dep"><b>Depot locations</b><small>Vehicles may be self-dropped or self-collected at our depots in the major provinces.</small><div class="chips">${o.depots.map(c=>`<span>${c}</span>`).join('')}</div></div>`:''}<a class="btn dk" href="${QUOTE}">Get a quote ${ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"')}</a></div><ul class="pts">${o.pts.map(x=>`<li><div><b>${x[0]}</b>${x[1]}</div></li>`).join('')}</ul>`;
 }
 function render(){
   const l=byId[document.documentElement.dataset.page||(location.hash||'').slice(1)]||byId['cape-town'];
@@ -77,6 +77,7 @@ function render(){
   ld.textContent=l.ldt.replace(/\{\{(HOME|HUB|PAGE)\}\}/g,m=>tok[m]);
   if(BASE){let c=document.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)}c.href=abs(BASE+l.id+'/')}
   menus(l.id);
+  document.querySelectorAll('[data-quote]').forEach(x=>x.href=QUOTE);
   $('logoLink').href=HOME;
   if(BASE)document.querySelectorAll('[data-nav]').forEach(a=>{a.href=SETTINGS.SITE+({home:'/',about:SETTINGS.ABOUT_PATH,services:SETTINGS.SERVICES_PATH}[a.dataset.nav])});
   $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Hi Swartland Relocations, I would like a quote for a move ${nat?'to or from':'in'} ${l.name}.`);
@@ -116,7 +117,7 @@ function render(){
       <div class="eyebrow">${esc(l.eyebrow)}</div>
       <h1>${h1}</h1>
       <p class="lede">${lede}</p>
-      <div class="cta"><a class="btn" href="#quote" data-go="quote">Get a quote ${A}</a><a class="btn line" href="tel:0220010989">022 001 0989</a></div>
+      <div class="cta"><a class="btn" href="${QUOTE}">Get a quote ${A}</a><a class="btn line" href="tel:0220010989">022 001 0989</a></div>
     </div>
     <div class="pic"><img src="${TRUCK}" alt="Swartland Relocations yellow moving truck on a road in the Western Cape"></div>
   </div>
@@ -129,7 +130,7 @@ function render(){
   </div></section>
 
   <section class="sec tint" style="overflow:hidden"><div class="in">
-    <div class="top"><div class="hd"><div class="eyebrow">How it works</div><h2>Our <span class="ell">process${ELL}</span></h2><p>Your relocation, simplified into three clear steps.</p></div><a class="btn dk" href="#quote" data-go="quote">Request a callback ${A}</a></div>
+    <div class="top"><div class="hd"><div class="eyebrow">How it works</div><h2>Our <span class="ell">process${ELL}</span></h2><p>Your relocation, simplified into three clear steps.</p></div><a class="btn dk" href="${QUOTE}">Start your quote ${A}</a></div>
     <div class="proc">
       <div class="pc"><span class="ci" style="background:#12294d;margin:0 auto 22px;width:70px;height:70px"><svg viewBox="0 0 24 24" style="stroke:#fff">${ICO.calc}</svg></span><h3>1. Get Quote</h3><p>Complete your inventory online, or send our manual form, and receive a clear moving quote.</p></div>
       <div class="pc"><span class="ci" style="background:#76b5ff;margin:0 auto 22px;width:70px;height:70px"><svg viewBox="0 0 24 24" style="stroke:#fff">${ICO.cal}</svg></span><h3>2. Confirm Booking</h3><p>Choose your date${nat?' and load option':''}, and we confirm every detail of your relocation.</p></div>
@@ -154,12 +155,12 @@ function render(){
   <section class="reveal" id="services"><div class="in">
     <div class="rvh rvl"><div class="eyebrow">Everything your move needs</div><h2>Our <span class="ell">services${ELL}</span></h2><p>You have seen how we look after your belongings. Here is everything we can do for your move.</p></div>
     <div class="rg">${SV.map((s,k)=>`<article class="rc rvl" style="--d:${(k%2)*.12}s"><div class="rtop"><span class="ci" style="background:${s[3]}">${svgi(s[0])}</span><span class="rn">0${k+1}</span></div><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[4].map(x=>`<li>${x}</li>`).join('')}</ul><a class="more" href="${SETTINGS.SITE+SETTINGS.SERVICES_PATH}">Learn more ${CHEV}</a></article>`).join('')}</div>
-    <div class="rvl" style="text-align:center;margin-top:48px"><a class="btn" href="#quote" data-go="quote">Request your quote ${ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"')}</a></div>
+    <div class="rvl" style="text-align:center;margin-top:48px"><a class="btn" href="${QUOTE}">Request your quote ${ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"')}</a></div>
   </div></section>
 
   <section class="sec tint" id="vehicle"><div class="in">
     <div class="hd center"><div class="eyebrow">Vehicle transport</div><h2>Your vehicle, <span class="ell">looked after${ELL}</span> too</h2><p>Send your car, bakkie, bike or caravan with the rest of your relocation.</p></div>
-    <div class="panel vpanel"><div><span class="ptag">Long-distance routes</span><p class="vlead">${VEH.p}</p><div class="chips">${VEH.chips.map(c=>`<span>${c}</span>`).join('')}</div><div class="dep"><b>Depot locations</b><small>${VEH.dn}</small><div class="chips">${VEH.depots.map(c=>`<span>${c}</span>`).join('')}</div></div><a class="btn dk" href="#quote" data-go="quote">Get a quote ${ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"')}</a></div>
+    <div class="panel vpanel"><div><span class="ptag">Long-distance routes</span><p class="vlead">${VEH.p}</p><div class="chips">${VEH.chips.map(c=>`<span>${c}</span>`).join('')}</div><div class="dep"><b>Depot locations</b><small>${VEH.dn}</small><div class="chips">${VEH.depots.map(c=>`<span>${c}</span>`).join('')}</div></div><a class="btn dk" href="${QUOTE}">Get a quote ${ARW.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"')}</a></div>
     <ul class="pts">${VEH.pts.map(p=>`<li><div><b>${p[0]}</b>${p[1]}</div></li>`).join('')}</ul></div>
   </div></section>
 
@@ -197,7 +198,9 @@ function render(){
   if(rv.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});rv.forEach(x=>io.observe(x))}
   document.querySelectorAll('#page form[data-form]').forEach(f=>f.addEventListener('submit',async e=>{
     e.preventDefault();const s=f.querySelector('.status'),d=Object.fromEntries(new FormData(f));if(d._gotcha)return;
-    s.hidden=false;s.textContent='Sending...';
+    s.hidden=false;s.textContent='Taking you to your online quote...';
+    if(f.dataset.form==='quick'){try{await sendForm({...d,_subject:`New quote request: ${l.name}`})}catch(_){}const q=new URLSearchParams({name:d.name||'',phone:d.phone||'',from:d.from||'',to:d.to||'',date:d.date||'',page:l.name});location.href=QUOTE+(QUOTE.includes('?')?'&':'?')+q.toString();return}
+    s.textContent='Sending...';
     try{const r=await sendForm({...d,_subject:`New quote request: ${l.name}`});
       if(r.preview)s.textContent=`Design preview only${d.name?', '+d.name:''}: nothing was sent. Add your Formspree link in the settings and this form sends the request to your inbox.`;
       else if(r.ok){s.textContent=`Thank you${d.name?', '+d.name:''}. We have your request and will be in touch shortly.`;f.reset()}

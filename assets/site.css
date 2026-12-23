@@ -369,3 +369,22 @@ html.anim .rvl.on{opacity:1;transform:none}
 @media (hover:hover){.rc{transition:transform .25s ease,box-shadow .25s ease}.rc:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.28)}}
 @media (max-width:900px){.rg{grid-template-columns:1fr}.reveal{border-radius:32px;margin-inline:10px;padding-block:72px 80px}}
 @media (max-width:620px){.rc{padding:28px 24px}.rn{font-size:44px}.rc h3{font-size:27px}.rc>p{font-size:17px}}
+
+/* contact form */
+.cf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.cfcard{background:var(--bg);border-radius:32px;padding:44px}
+.cfcard h2{font-size:clamp(26px,3vw,34px);margin:0 0 26px}
+.cfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.cfg .w{grid-column:1/-1}
+.cfg textarea{padding:12px 14px;min-height:104px;resize:vertical}
+.cfn{margin:14px 0 0;font-size:14.5px;text-align:center}.cfn a{color:var(--ink);font-weight:600}
+.cfr h2{font-size:clamp(30px,3.6vw,44px);margin:14px 0 16px;text-wrap:balance}
+.cfr>p{margin:0;max-width:30em;text-wrap:pretty}
+.cr{border-top:1px solid var(--line);margin-top:30px}
+.cr a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.cr span{flex:none;font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--body)}
+.cr b{font-size:clamp(20px,2.2vw,28px);text-align:right;overflow-wrap:anywhere}
+.cr a:last-child b{font-size:clamp(16px,1.7vw,21px)}
+.cr a:hover b{color:var(--blue)}
+.cfn2{margin:22px 0 0;font-weight:600;color:var(--ink)}
+@media (max-width:1020px){.cf{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media (max-width:620px){.cfcard{padding:28px 20px;border-radius:26px}.cfg{grid-template-columns:minmax(0,1fr)}.cr a{flex-direction:column;align-items:flex-start;gap:6px}.cr b{text-align:left}}

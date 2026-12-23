@@ -183,6 +183,35 @@ function render(){
 
   <section class="bandwrap" style="padding-block:80px 0"><div class="in"><div class="band"><div class="bt"><div class="eyebrow">Ready when you are</div><h2>Start your relocation${SPK}</h2><p>Complete your inventory online and receive your quote in minutes. Book online and enjoy 6% off your move.</p><div class="cta"><a class="btn" href="${QUOTE}" target="_blank" rel="noopener">Calculate my move ${A}</a><a class="btn line" href="tel:0220010989">Speak to a consultant</a></div></div><img src="${BOXES}" alt="" aria-hidden="true"></div></div></section>
 
+  <section class="sec tint" id="contact"><div class="in cf">
+    <div class="cfcard">
+      <h2 id="cfh">Send us your move details</h2>
+      <form id="cform" data-form="contact" aria-labelledby="cfh" class="cfg">
+        <div><label class="f" for="c_name">Your name</label><input id="c_name" name="name" required autocomplete="name"></div>
+        <div><label class="f" for="c_phone">Phone number</label><input id="c_phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
+        <div class="w"><label class="f" for="c_email">Email address</label><input id="c_email" name="email" type="email" required autocomplete="email"></div>
+        <div class="w"><label class="f" for="c_type">Move type</label><select id="c_type" name="move_type" required><option value="" selected disabled>Choose your move type</option>${(nat?['Home or flat move','Office or business relocation','Vehicle transport','Packing and unpacking','Storage','Pet transport','Other']:['Home or flat move','Office or business relocation','Packing and unpacking only','Storage','Pet transport','Other']).map(o=>`<option>${o}</option>`).join('')}</select></div>
+        <div><label class="f" for="c_from">Moving from</label><input id="c_from" name="from" placeholder="Suburb or town"></div>
+        <div><label class="f" for="c_to">Moving to</label><input id="c_to" name="to" placeholder="${nat?'Your new town':'Suburb or town'}"></div>
+        <div class="w"><label class="f" for="c_date">Preferred moving date</label><input id="c_date" name="date" type="date"></div>
+        <div class="w"><label class="f" for="c_msg">Anything we should know? (optional)</label><textarea id="c_msg" name="message" rows="3" placeholder="Access, stairs, large or fragile items"></textarea></div>
+        ${hidden(l)}
+        <div class="w"><button class="btn" type="submit" style="width:100%">Send my enquiry</button><div class="status" role="status" hidden></div><p class="cfn">By sending this form you accept our <a href="https://swartlandrelo-jpg.github.io/online-moving-quote/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p></div>
+      </form>
+    </div>
+    <div class="cfr">
+      <div class="eyebrow">Contact us</div>
+      <h2>Tell us about your move${nat?' to or from '+n:' in '+n}</h2>
+      <p>Send your details, or reach us directly. Your consultant phones to confirm what you are moving, then sends one formal quote.</p>
+      <div class="cr">
+        <a href="tel:0220010989"><span>Call us</span><b>022 001 0989</b></a>
+        <a href="https://wa.me/27791182258" target="_blank" rel="noopener"><span>WhatsApp</span><b>079 118 2258</b></a>
+        <a href="mailto:info@swartlandrelocations.co.za"><span>Email</span><b>info@swartlandrelocations.co.za</b></a>
+      </div>
+      <p class="cfn2">Submit your inventory online and take 6% off your quote.</p>
+    </div>
+  </div></section>
+
   <section class="sec"><div class="in">
     <div class="hd center"><div class="eyebrow">FAQs</div><h2>Frequently asked questions</h2><p>Answers to common questions about moving ${nat?'to and from':'in'} ${n}.</p></div>
     <div class="faqs faqw">${l.faq.map((x,k)=>`<details${k===0?' open':''}><summary><span>${esc(x[0])}</span><i></i></summary><p>${esc(x[1])}</p></details>`).join('')}</div>
@@ -202,7 +231,10 @@ function render(){
     if(f.dataset.form==='quick'){try{await sendForm({...d,_subject:`New quote request: ${l.name}`})}catch(_){}const q=new URLSearchParams({name:d.name||'',phone:d.phone||'',from:d.from||'',to:d.to||'',date:d.date||'',page:l.name});location.href=QUOTE+(QUOTE.includes('?')?'&':'?')+q.toString();return}
     s.textContent='Sending...';
     try{const r=await sendForm({...d,_subject:`New quote request: ${l.name}`});
-      if(r.preview)s.textContent=`Design preview only${d.name?', '+d.name:''}: nothing was sent. Add your Formspree link in the settings and this form sends the request to your inbox.`;
+      if(r.preview&&f.dataset.form==='contact'){const body=['Name: '+d.name,'Phone: '+d.phone,'Email: '+d.email,'Move type: '+d.move_type,'Moving from: '+(d.from||''),'Moving to: '+(d.to||''),'Preferred date: '+(d.date||''),'Page: '+l.name,'','Notes: '+(d.message||'')].join('\n');
+        s.textContent='Thank you'+(d.name?', '+d.name:'')+'. Your email app is opening with your details ready to send. If it does not open, call 022 001 0989 or WhatsApp 079 118 2258.';
+        location.href='mailto:info@swartlandrelocations.co.za?subject='+encodeURIComponent('Move enquiry: '+d.move_type+' ('+l.name+')')+'&body='+encodeURIComponent(body)}
+      else if(r.preview)s.textContent=`Design preview only${d.name?', '+d.name:''}: nothing was sent. Add your Formspree link in the settings and this form sends the request to your inbox.`;
       else if(r.ok){s.textContent=`Thank you${d.name?', '+d.name:''}. We have your request and will be in touch shortly.`;f.reset()}
       else throw 0}catch(_){s.textContent='Sorry, that did not send. Please call 022 001 0989 or WhatsApp us.'}}));
 }

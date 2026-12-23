@@ -119,7 +119,7 @@ function render(){
       <p class="lede">${lede}</p>
       <div class="cta"><a class="btn" href="${QUOTE}">Get a quote ${A}</a><a class="btn line" href="tel:0220010989">022 001 0989</a></div>
     </div>
-    <div class="pic"><img src="${PH(nat?'road':(n.length%2?'drive':'fleet'))}" alt="${nat?'A Swartland Relocations moving truck on the open road between cities':'A Swartland Relocations enclosed moving truck ready for a local move'}"><span class="cap">Enclosed trucks on every move</span></div>
+    <div class="pic"><img src="${TRUCK}" alt="Swartland Relocations yellow moving truck on a road in the Western Cape"></div>
   </div>
   <div class="in" style="padding-bottom:0">${qbar}</div></section>
 
@@ -140,7 +140,10 @@ function render(){
 
   <section class="sec" id="work"><div class="in">
     <div class="hd center"><div class="eyebrow">Our work</div><h2>See how we move</h2><p>Real trucks, a real crew and real loads, handled with care from the first box to the last.</p></div>
-    <div class="gal">${[['mattress','Carried by hand','Mattresses and bulky items are lifted, never dragged.','Two movers carrying a mattress out to a Swartland truck'],['packed','Loaded tight','Every load is packed in and strapped down.','The back of a Swartland truck packed tight with boxes and furniture'],['fridge','Big items, no problem','We plan the truck around what you own.','A fridge, mattress and furniture loaded into a Swartland truck'],['crew','One crew, start to finish','Loaded, carried and unloaded by our team.','A Swartland mover loading boxes into the truck']].map(g=>`<figure><img loading="lazy" src="${PH(g[0])}" alt="${g[3]}"><figcaption><b>${g[1]}</b><span>${g[2]}</span></figcaption></figure>`).join('')}</div>
+    <div class="slw" role="region" aria-roledescription="carousel" aria-label="Photos of our trucks and crew">
+      <div class="slt" id="slt" tabindex="0">${[['mattress','Carried by hand','Mattresses and bulky items are lifted, never dragged.','Two movers carrying a mattress out to a Swartland truck'],['packed','Loaded tight','Every load is packed in and strapped down.','The back of a Swartland truck packed tight with boxes and furniture'],['fridge','Big items, no problem','We plan the truck around what you own.','A fridge, mattress and furniture loaded into a Swartland truck'],['crew','One crew, start to finish','Loaded, carried and unloaded by our team.','A Swartland mover loading boxes into the truck'],['rear','A whole home, loaded','Furniture, boxes and appliances secured in one enclosed truck.','The back of a Swartland truck loaded with household furniture'],['side','Secured before we leave','Everything is settled and held in place for the road.','A Swartland truck with its side doors open showing a secured load'],['fleet','Our enclosed truck','Your goods stay dry, secure and out of sight.','A Swartland Relocations enclosed moving truck']].map(g=>`<figure class="sls"><img loading="lazy" src="${PH(g[0])}" alt="${g[3]}"><figcaption><b>${g[1]}</b><span>${g[2]}</span></figcaption></figure>`).join('')}</div>
+      <div class="slc"><button type="button" class="slb" id="slp" aria-label="Previous photos">&#8249;</button><span class="slx" id="slx" aria-live="polite"></span><button type="button" class="slb" id="sln" aria-label="Next photos">&#8250;</button></div>
+    </div>
   </div></section>
 
   <section class="ben"><div class="in"><div class="bpanel">
@@ -199,6 +202,11 @@ function render(){
   </div></section>`;
     selOpt('shared');
   const ci=document.getElementById('ctimg');if(ci)ci.src=PH('rear');
+  (()=>{const tr=document.getElementById('slt');if(!tr)return;const p=document.getElementById('slp'),nx=document.getElementById('sln'),x=document.getElementById('slx');
+    const step=()=>{const s=tr.querySelector('.sls');return s?s.getBoundingClientRect().width+22:300};
+    const upd=()=>{const max=tr.scrollWidth-tr.clientWidth-4;p.disabled=tr.scrollLeft<=4;nx.disabled=tr.scrollLeft>=max;const n=tr.children.length,i=Math.min(n,Math.round(tr.scrollLeft/step())+1);x.textContent=i+' of '+n};
+    p.onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});nx.onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
+    tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nx.click()}if(e.key==='ArrowLeft'){e.preventDefault();p.click()}});addEventListener('resize',upd);upd()})();
   document.documentElement.classList.remove('anim');
   const rv=[...document.querySelectorAll('.rvl')];
   if(rv.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});rv.forEach(x=>io.observe(x))}

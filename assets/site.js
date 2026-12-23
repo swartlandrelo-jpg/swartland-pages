@@ -3,7 +3,7 @@ const SETTINGS={
   SITE:'https://www.swartlandrelocations.co.za',   /* your main Webflow website */
   ABOUT_PATH:'/about', SERVICES_PATH:'/services',   /* where the About and Our Services menu items go on your Webflow site */
   QUOTE:'https://swartlandrelo-jpg.github.io/online-moving-quote/',
-  WA:'27220010989',                                 /* WhatsApp number: digits only, with country code */
+  WA:'27791182258',                                 /* WhatsApp number: digits only, with country code */
   FORM_ENDPOINT:''                                  /* paste your Formspree form URL here so the quote forms really send */
 };
 const QUOTE=SETTINGS.QUOTE, WA=SETTINGS.WA;
@@ -17,7 +17,7 @@ async function sendForm(data){
   return {ok:r.ok};
 }
 /* ===== LOCATION DATA (one entry per page). The same fields feed the Webflow CMS import file. Link a page with page-url#slug ===== */
-const TRUCK=BASE+'assets/truck.jpg', BOXES=BASE+'assets/boxes.png';
+const TRUCK=BASE+'assets/truck.jpg', BOXES=BASE+'assets/boxes.png', PH=n=>BASE+'assets/photos/'+n+'.jpg';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byId=Object.fromEntries(LOC.map(l=>[l.id,l]));
@@ -119,7 +119,7 @@ function render(){
       <p class="lede">${lede}</p>
       <div class="cta"><a class="btn" href="${QUOTE}">Get a quote ${A}</a><a class="btn line" href="tel:0220010989">022 001 0989</a></div>
     </div>
-    <div class="pic"><img src="${TRUCK}" alt="Swartland Relocations yellow moving truck on a road in the Western Cape"></div>
+    <div class="pic"><img src="${PH(nat?'road':(n.length%2?'drive':'fleet'))}" alt="${nat?'A Swartland Relocations moving truck on the open road between cities':'A Swartland Relocations enclosed moving truck ready for a local move'}"><span class="cap">Enclosed trucks on every move</span></div>
   </div>
   <div class="in" style="padding-bottom:0">${qbar}</div></section>
 
@@ -136,6 +136,11 @@ function render(){
       <div class="pc"><span class="ci" style="background:#76b5ff;margin:0 auto 22px;width:70px;height:70px"><svg viewBox="0 0 24 24" style="stroke:#fff">${ICO.cal}</svg></span><h3>2. Confirm Booking</h3><p>Choose your date${nat?' and load option':''}, and we confirm every detail of your relocation.</p></div>
       <div class="pc"><span class="ci" style="background:#ffc531;margin:0 auto 22px;width:70px;height:70px"><svg viewBox="0 0 24 24" style="stroke:#fff">${ICO.truck}</svg></span><h3>3. Moving Day</h3><p>${proc3}</p></div>
     </div>
+  </div></section>
+
+  <section class="sec" id="work"><div class="in">
+    <div class="hd center"><div class="eyebrow">Our work</div><h2>See how we move</h2><p>Real trucks, a real crew and real loads, handled with care from the first box to the last.</p></div>
+    <div class="gal">${[['mattress','Carried by hand','Mattresses and bulky items are lifted, never dragged.','Two movers carrying a mattress out to a Swartland truck'],['packed','Loaded tight','Every load is packed in and strapped down.','The back of a Swartland truck packed tight with boxes and furniture'],['fridge','Big items, no problem','We plan the truck around what you own.','A fridge, mattress and furniture loaded into a Swartland truck'],['crew','One crew, start to finish','Loaded, carried and unloaded by our team.','A Swartland mover loading boxes into the truck']].map(g=>`<figure><img loading="lazy" src="${PH(g[0])}" alt="${g[3]}"><figcaption><b>${g[1]}</b><span>${g[2]}</span></figcaption></figure>`).join('')}</div>
   </div></section>
 
   <section class="ben"><div class="in"><div class="bpanel">
@@ -171,9 +176,9 @@ function render(){
   </div></section>
 
   <section class="sec tint"><div class="in">
-    <div class="pcard pwide"><div><div class="eyebrow">Your price</div><h2>What affects the cost of a move ${nat?'to or from':'in'} ${n}?</h2></div>
+    <div class="pcard pwide"><div><div class="eyebrow">Your price</div><h2>What affects the cost of a move ${nat?'to or from':'in'} ${n}?</h2><p class="pp">Tell us what you are moving and we plan the crew, the load and the truck around it, then send one clear formal quote.</p><a class="btn dk" href="${QUOTE}">Start your quote</a></div>
       <ul class="facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul></div>
-    <div class="divd" aria-hidden="true"></div>
+    
   </div></section>
 
   <section class="sec"><div class="in">
@@ -193,6 +198,7 @@ function render(){
     <div class="rt">${rt}</div>
   </div></section>`;
     selOpt('shared');
+  const ci=document.getElementById('ctimg');if(ci)ci.src=PH('rear');
   document.documentElement.classList.remove('anim');
   const rv=[...document.querySelectorAll('.rvl')];
   if(rv.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});rv.forEach(x=>io.observe(x))}

@@ -185,31 +185,35 @@ function render(){
 
   <section class="sec tint" id="contact"><div class="in cf">
     <div class="cfcard">
-      <h2 id="cfh">Send us your move details</h2>
+      <div class="cfh"><h2 id="cfh">Send us your move details</h2><p>It takes about a minute. A consultant phones you to confirm the details.</p></div>
       <form id="cform" data-form="contact" aria-labelledby="cfh" class="cfg">
+        <div class="w fgt">About you</div>
         <div><label class="f" for="c_name">Your name</label><input id="c_name" name="name" required autocomplete="name"></div>
         <div><label class="f" for="c_phone">Phone number</label><input id="c_phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
         <div class="w"><label class="f" for="c_email">Email address</label><input id="c_email" name="email" type="email" required autocomplete="email"></div>
+        <div class="w fgt">About your move</div>
         <div class="w"><label class="f" for="c_type">Move type</label><select id="c_type" name="move_type" required><option value="" selected disabled>Choose your move type</option>${(nat?['Home or flat move','Office or business relocation','Vehicle transport','Packing and unpacking','Storage','Pet transport','Other']:['Home or flat move','Office or business relocation','Packing and unpacking only','Storage','Pet transport','Other']).map(o=>`<option>${o}</option>`).join('')}</select></div>
         <div><label class="f" for="c_from">Moving from</label><input id="c_from" name="from" placeholder="Suburb or town"></div>
         <div><label class="f" for="c_to">Moving to</label><input id="c_to" name="to" placeholder="${nat?'Your new town':'Suburb or town'}"></div>
         <div class="w"><label class="f" for="c_date">Preferred moving date</label><input id="c_date" name="date" type="date"></div>
         <div class="w"><label class="f" for="c_msg">Anything we should know? (optional)</label><textarea id="c_msg" name="message" rows="3" placeholder="Access, stairs, large or fragile items"></textarea></div>
         ${hidden(l)}
-        <div class="w"><button class="btn" type="submit" style="width:100%">Send my enquiry</button><div class="status" role="status" hidden></div><p class="cfn">By sending this form you accept our <a href="https://swartlandrelo-jpg.github.io/online-moving-quote/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p></div>
+        <div class="w"><button class="btn cfb" type="submit">Send my enquiry ${A}</button><div class="status" role="status" hidden></div><p class="cfn">By sending this form you accept our <a href="https://swartlandrelo-jpg.github.io/online-moving-quote/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p></div>
       </form>
     </div>
-    <div class="cfr">
+    <aside class="cfr" aria-label="Contact details">
       <div class="eyebrow">Contact us</div>
-      <h2>Tell us about your move${nat?' to or from '+n:' in '+n}</h2>
-      <p>Send your details, or reach us directly. Your consultant phones to confirm what you are moving, then sends one formal quote.</p>
+      <h2>Prefer to talk? We are here.</h2>
+      <p>Call, message or email us about your move${nat?' to or from '+n:' in '+n}. We reply with clear next steps.</p>
       <div class="cr">
-        <a href="tel:0220010989"><span>Call us</span><b>022 001 0989</b></a>
-        <a href="https://wa.me/27791182258" target="_blank" rel="noopener"><span>WhatsApp</span><b>079 118 2258</b></a>
-        <a href="mailto:info@swartlandrelocations.co.za"><span>Email</span><b>info@swartlandrelocations.co.za</b></a>
+        <a class="crd" href="tel:0220010989"><div class="ct"><span>Call us</span><i>Call now</i></div><b>022 001 0989</b></a>
+        <a class="crd" href="https://wa.me/27791182258" target="_blank" rel="noopener"><div class="ct"><span>WhatsApp</span><i>Message us</i></div><b>079 118 2258</b></a>
+        <a class="crd" href="mailto:info@swartlandrelocations.co.za"><div class="ct"><span>Email</span><i>Write to us</i></div><b class="em">info@swartlandrelocations.co.za</b></a>
       </div>
-      <p class="cfn2">Submit your inventory online and take 6% off your quote.</p>
-    </div>
+      <div class="nxt"><h3>What happens next</h3>
+        <ol><li>You send your details or your inventory.</li><li>Your consultant phones to confirm what you are moving.</li><li>You receive one clear formal quote.</li></ol></div>
+      <p class="cfd">Submit your inventory online and take 6% off your quote.</p>
+    </aside>
   </div></section>
 
   <section class="sec"><div class="in">

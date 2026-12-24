@@ -3,7 +3,7 @@ const SETTINGS={
   SITE:'https://www.swartlandrelocations.co.za',   /* your main Webflow website */
   ABOUT_PATH:'/about', SERVICES_PATH:'/services',   /* where the About and Our Services menu items go on your Webflow site */
   QUOTE:'https://swartlandrelo-jpg.github.io/online-moving-quote/',
-  WA:'27220010989',                                 /* WhatsApp number: digits only, with country code */
+  WA:'27791182258',                                 /* WhatsApp number: digits only, with country code */
   FORM_ENDPOINT:''                                  /* paste your Formspree form URL here so the quote forms really send */
 };
 const QUOTE=SETTINGS.QUOTE, WA=SETTINGS.WA;
@@ -101,7 +101,7 @@ function render(){
   const extra=esc(l.extra);
   const tiles=nat?[['Your belongings','Wrapped, padded and secured'],['Furniture removals','Shared or dedicated load'],['Vehicle transport','Door to door, depot to depot or dealership']]:[['We relocate','Homes, flats, offices and businesses'],['Packing','Full or partial, your choice'],['Storage','For when your dates do not line up']];
   const nearby=nat?names('Local'):names('National');
-  const rt=nearby.map(x=>`<a href="${U(x.id)}"><span>${nat?'Movers in':'Movers to'} ${esc(x.name)}</span>${ARW}</a>`).join('');
+  const rt=nearby.map(x=>`<a href="${U(x.id)}"><div><small>${nat?'Movers in':'Movers to'}</small><b>${esc(x.name)}</b></div><i class="ar">${ARW}</i></a>`).join('');
   const SV=[
    ['lpin','Local Moves','Moving across town or within the Western Cape? Your furniture is wrapped, protected and carried in with care, then set down where you want it.','#12294d',['Homes, flats and townhouses','Furniture wrapped and padded','Placed where you want it','Packing and storage on request']],
    ['route','National Moves','Moving provinces? Choose a shared load to save or a dedicated load to arrive sooner, and your belongings are looked after from door to door.','#76b5ff',['Shared load: more cost effective','Dedicated load: faster delivery','Collection and delivery dates confirmed','Updates along the way']],
@@ -205,16 +205,16 @@ function render(){
       <div class="eyebrow">After you send your details</div>
       <h2>What happens next</h2>
       <ol class="stp">
-        <li><b>You send your details</b><span>Fill in the form, or submit your inventory online.</span></li>
-        <li><b>Your consultant phones you</b><span>We confirm what you are moving and the access at both addresses.</span></li>
-        <li><b>You receive one clear quote</b><span>One formal quote, with 6% off when you submit your inventory online.</span></li>
+        <li><em>1</em><div><small>Step 1</small><b>You send your details</b><span>Fill in the form, or submit your inventory online.</span></div></li>
+        <li><em>2</em><div><small>Step 2</small><b>Your consultant phones you</b><span>We confirm what you are moving and the access at both addresses.</span></div></li>
+        <li><em>3</em><div><small>Step 3</small><b>You receive one clear quote</b><span>One formal quote, with 6% off when you submit your inventory online.</span></div></li>
       </ol>
     </aside>
   </div></section>
 
-  <section class="sec"><div class="in">
-    <div class="hd center"><div class="eyebrow">FAQs</div><h2>Frequently asked questions</h2><p>Answers to common questions about moving ${nat?'to and from':'in'} ${n}.</p></div>
-    <div class="faqs faqw">${l.faq.map((x,k)=>`<details${k===0?' open':''}><summary><span>${esc(x[0])}</span><i></i></summary><p>${esc(x[1])}</p></details>`).join('')}</div>
+  <section class="sec" id="faq"><div class="in faqg">
+    <div class="faql"><div class="eyebrow">FAQs</div><h2>Frequently asked questions</h2><p>Answers to common questions about moving ${nat?'to and from':'in'} ${n}.</p><a class="btn dk" href="${QUOTE}">Get a quote ${A}</a></div>
+    <div class="faqs">${l.faq.map((x,k)=>`<details${k===0?' open':''}><summary><span>${esc(x[0])}</span><i></i></summary><p>${esc(x[1])}</p></details>`).join('')}</div>
   </div></section>
 
   <section class="sec tint" id="routes"><div class="in">

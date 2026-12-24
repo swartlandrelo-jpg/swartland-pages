@@ -442,9 +442,11 @@ html.anim .rvl.on{opacity:1;transform:none}
 .rt a i.ar svg{width:18px;height:18px;color:#fff}
 .rt a:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 14px 30px rgba(18,41,77,.10)}
 .rt a:hover i.ar{background:var(--blue)}.rt a:hover i.ar svg{color:#12294d}
-.fd summary{pointer-events:none;font-size:22px;padding:26px 0 18px}
-.fd summary:after{display:none}
 .fd{padding:0 32px}
+.fd summary{font-size:20px}
+.fd{margin-bottom:28px}
 .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;padding-bottom:28px}
 footer .fgrid a{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:16.5px}
 @media (max-width:620px){.fd{padding:0 22px}.fgrid{grid-template-columns:minmax(0,1fr)}.stp li{padding:18px 16px;gap:14px}.stp:before{left:37px}.stp li em{width:40px;height:40px}}
+
+footer .fbar .cp a.ppl{display:block;width:max-content;margin:10px auto 0;padding:0;color:var(--blue);font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px}footer .fbar .cp a.ppl:hover{color:#fff}

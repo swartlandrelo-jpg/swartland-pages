@@ -190,10 +190,17 @@ function render(){
     <div class="divd" aria-hidden="true"></div>
   </div></section>
 
-  <section class="sec"><div class="in">
-    <div class="hd"><div class="eyebrow">Planning your move</div><h2>Three tips for your ${n} relocation</h2></div>
-    <div class="g3">${l.tips.map((t,k)=>`<div class="cardx">${ic(['pin','clock','tag'][k])}<h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join('')}</div>
-  </div></section>
+  <section class="sec"><div class="in"><div class="tp">
+    <div class="tpl">
+      <div class="eyebrow">Planning your move</div>
+      <h2>Three tips for your ${n} relocation</h2>
+      <p class="tlead">${l.kind==='National'?'A long-distance move runs best when the details are settled early. These are the points that matter most on this route.':'A little local detail makes moving day easier. These are the three things that help most in '+n+'.'}</p>
+      <div class="chk"><h3>Have these ready for your quote</h3>
+        <ul><li>Your inventory, uploaded online or on our manual form</li><li>Both addresses, with stairs, lifts, gates and parking</li><li>Your preferred dates, and how flexible they are</li><li>Fragile, valuable or oversized items</li><li>Any packing, storage or vehicle transport you want</li></ul>
+        <a class="btn" href="${QUOTE}" target="_blank" rel="noopener">Get my quote ${A}</a></div>
+    </div>
+    <ol class="tpr">${l.tips.map((t,k)=>`<li>${ic(['pin','clock','tag'][k])}<div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div></li>`).join('')}</ol>
+  </div></div></section>
 
   <section class="bandwrap" style="padding-block:80px 0"><div class="in"><div class="band"><div class="bt"><div class="eyebrow">Ready when you are</div><h2>Start your relocation${SPK}</h2><p>Complete your inventory online and receive your quote in minutes. Book online and enjoy 6% off your move.</p><div class="cta"><a class="btn" href="${QUOTE}" target="_blank" rel="noopener">Calculate my move ${A}</a><a class="btn line" href="tel:0220010989">Speak to a consultant</a></div></div><img src="${BOXES}" alt="" aria-hidden="true"></div></div></section>
 

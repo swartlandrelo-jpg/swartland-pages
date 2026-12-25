@@ -46,6 +46,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#drop'))closeMenus()
   const tb=e.target.closest('.tab');if(tb)selOpt(tb.dataset.opt);
   const a=e.target.closest('.area');if(a){const f=document.getElementById('q_from');if(f){f.value=a.dataset.area;document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const n=document.getElementById('q_name');n&&n.focus({preventScroll:true})},500)}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input,select,textarea'))document.body.classList.add('kb')});document.addEventListener('focusout',()=>document.body.classList.remove('kb'));
 
 function fields(prefix,l){
   const nat=l.kind==='National';
@@ -80,7 +81,7 @@ function render(){
   document.querySelectorAll('[data-quote]').forEach(x=>x.href=QUOTE);
   $('logoLink').href=HOME;
   if(BASE)document.querySelectorAll('[data-nav]').forEach(a=>{a.href=SETTINGS.SITE+({home:'/',about:SETTINGS.ABOUT_PATH,services:SETTINGS.SERVICES_PATH}[a.dataset.nav])});
-  $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Hi Swartland Relocations, I would like a quote for a move ${nat?'to or from':'in'} ${l.name}.`);
+  {const _w='https://wa.me/'+WA+'?text='+encodeURIComponent(`Hi Swartland Relocations, I would like a quote for a move ${nat?'to or from':'in'} ${l.name}.`);$('wa').href=_w;$('mwa').href=_w}
   const long=l.name.length>13;
   const keyw=long?`<span class="sq">${n}</span>`:`<span class="ell">${n}${ELL}</span>`;
   const h1=`Furniture Removals ${nat?'to and from':'in'} ${keyw}${SPK}`;

@@ -48,6 +48,13 @@ document.addEventListener('click',e=>{if(!e.target.closest('#drop'))closeMenus()
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input,select,textarea'))document.body.classList.add('kb')});document.addEventListener('focusout',()=>document.body.classList.remove('kb'));
 
+function initSlider(id){const tr=document.getElementById(id);if(!tr)return;const w=tr.parentElement,p=w.querySelector('.slp'),nx=w.querySelector('.sln'),x=w.querySelector('.slx'),c=w.querySelector('.slc');
+  const step=()=>{const s=tr.children[0];return s?s.getBoundingClientRect().width+(parseFloat(getComputedStyle(tr).columnGap)||0):300};
+  const upd=()=>{const max=tr.scrollWidth-tr.clientWidth;c.hidden=max<=4;p.disabled=tr.scrollLeft<=4;nx.disabled=tr.scrollLeft>=max-4;x.textContent=Math.min(tr.children.length,Math.round(tr.scrollLeft/step())+1)+' of '+tr.children.length};
+  p.onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});nx.onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
+  tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nx.click()}if(e.key==='ArrowLeft'){e.preventDefault();p.click()}});
+  addEventListener('resize',upd);upd()}
+
 function fields(prefix,l){
   const nat=l.kind==='National';
   return {from:nat?'':'',to:''};
@@ -150,7 +157,8 @@ function render(){
 
   <section class="sec tint"><div class="in">
     <div class="hd center"><div class="eyebrow">Client reviews</div><h2>What our <span class="ell">clients${ELL}</span> say</h2></div>
-    <div class="g3">${(nat?REVN:REVL).map(r=>`<figure class="rev"><div class="stars">${STAR.repeat(5)}</div><blockquote>${esc(r.q)}</blockquote><figcaption><b>${esc(r.n)}</b><span>${esc(r.r)}</span></figcaption></figure>`).join('')}</div>
+    <div class="slw"><div class="slt rvt" id="rvt" tabindex="0" role="group" aria-label="Client reviews">${(nat?REVN:REVL).map(r=>`<figure class="rev"><div class="stars">${STAR.repeat(5)}</div><blockquote>${esc(r.q)}</blockquote><figcaption><b>${esc(r.n)}</b><span>${esc(r.r)}</span></figcaption></figure>`).join('')}</div>
+      <div class="slc"><button type="button" class="slb slp" aria-label="Previous reviews">&#8249;</button><span class="slx" aria-live="polite"></span><button type="button" class="slb sln" aria-label="Next reviews">&#8250;</button></div></div>
   </div></section>
 
   <section class="reveal" id="services"><div class="in">
@@ -223,6 +231,7 @@ function render(){
     <div class="rt">${rt}</div>
   </div></section>`;
     selOpt('shared');
+  initSlider('rvt');if(window.ResizeObserver){const _t=document.getElementById('rvt');if(_t)new ResizeObserver(()=>_t.dispatchEvent(new Event('scroll'))).observe(_t)}
   document.documentElement.classList.remove('anim');
   const rv=[...document.querySelectorAll('.rvl')];
   if(rv.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});rv.forEach(x=>io.observe(x))}

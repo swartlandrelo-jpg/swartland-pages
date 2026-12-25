@@ -168,8 +168,10 @@ details p{margin:0;padding-bottom:26px;max-width:46em}
 .band{background:var(--band);border-radius:36px;position:relative;overflow:hidden;color:#fff;min-height:420px;display:flex;align-items:center}
 .band .bt{position:relative;z-index:2;padding:64px 64px;max-width:640px}
 .band h2{color:#fff;font-size:clamp(34px,4.6vw,58px)}
+@media (min-width:901px){.band .bt{max-width:780px}.band h2{white-space:nowrap}}
 .band p{color:#c3d1ea;margin:18px 0 30px}
 .band img{position:absolute;right:0;bottom:0;height:92%;width:auto;max-width:55%;object-fit:contain;object-position:right bottom}
+@media (min-width:901px) and (max-width:1199px){.band img{max-width:44%;height:84%}}
 /* services carousel (homepage style) */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ci{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex:none}

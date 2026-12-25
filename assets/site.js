@@ -53,7 +53,12 @@ function initSlider(id){const tr=document.getElementById(id);if(!tr)return;const
   const upd=()=>{const max=tr.scrollWidth-tr.clientWidth;c.hidden=max<=4;p.disabled=tr.scrollLeft<=4;nx.disabled=tr.scrollLeft>=max-4;x.textContent=Math.min(tr.children.length,Math.round(tr.scrollLeft/step())+1)+' of '+tr.children.length};
   p.onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});nx.onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
   tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nx.click()}if(e.key==='ArrowLeft'){e.preventDefault();p.click()}});
-  addEventListener('resize',upd);upd()}
+  addEventListener('resize',upd);upd();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let hold=0,hov=false,vis=false;
+    if(window.IntersectionObserver)new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3}).observe(tr);else vis=true;
+    ['pointerdown','touchstart','focusin','wheel'].forEach(ev=>w.addEventListener(ev,()=>{hold=Date.now()+10000},{passive:true}));
+    w.addEventListener('mouseenter',()=>{hov=true});w.addEventListener('mouseleave',()=>{hov=false});
+    setInterval(()=>{if(hov||!vis||document.hidden||c.hidden||Date.now()<hold)return;const max=tr.scrollWidth-tr.clientWidth;if(tr.scrollLeft>=max-4)tr.scrollTo({left:0,behavior:'smooth'});else nx.click()},4500)}}
 
 function fields(prefix,l){
   const nat=l.kind==='National';

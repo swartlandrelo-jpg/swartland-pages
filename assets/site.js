@@ -236,7 +236,7 @@ function render(){
     <div class="rt">${rt}</div>
   </div></section>`;
     selOpt('shared');
-  const fixWrap=()=>document.querySelectorAll('#page p,#page li,#page blockquote').forEach(el=>{el.style.maxWidth='';el.style.textWrap='';const cs=getComputedStyle(el),lh=parseFloat(cs.lineHeight)||24;let h=el.getBoundingClientRect().height;if(h<=lh*6.5||cs.display==='none')return;const W=el.getBoundingClientRect().width,n=Math.round(h/lh);let lo=W*.55,hi=W;for(let i=0;i<9;i++){const m=(lo+hi)/2;el.style.maxWidth=m+'px';if(Math.round(el.getBoundingClientRect().height/lh)>n)lo=m;else hi=m}el.style.maxWidth=Math.ceil(hi)+1+'px'});
+  const fixWrap=()=>document.querySelectorAll('#page p,#page li,#page blockquote').forEach(el=>{el.style.maxWidth='';el.style.textWrap='';if(el.tagName==='LI'&&el.children.length)return;const cs=getComputedStyle(el),lh=parseFloat(cs.lineHeight)||24;let h=el.getBoundingClientRect().height;if(h<=lh*6.5||cs.display==='none')return;const W=el.getBoundingClientRect().width,n=Math.round(h/lh);let lo=W*.55,hi=W;for(let i=0;i<9;i++){const m=(lo+hi)/2;el.style.maxWidth=m+'px';if(Math.round(el.getBoundingClientRect().height/lh)>n)lo=m;else hi=m}el.style.maxWidth=Math.ceil(hi)+1+'px'});
   fixWrap();addEventListener('resize',()=>{clearTimeout(window.__fw);window.__fw=setTimeout(fixWrap,150)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixWrap);
   initSlider('rvt');if(window.ResizeObserver){const _t=document.getElementById('rvt');if(_t)new ResizeObserver(()=>_t.dispatchEvent(new Event('scroll'))).observe(_t)}
   document.documentElement.classList.remove('anim');

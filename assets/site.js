@@ -2,7 +2,7 @@
 const SETTINGS={
   SITE:'https://www.swartlandrelocations.co.za',   /* your main Webflow website */
   ABOUT_PATH:'/about', SERVICES_PATH:'/services',   /* where the About and Our Services menu items go on your Webflow site */
-  QUOTE:'https://swartlandrelo-jpg.github.io/online-moving-quote/',
+  QUOTE:'https://quote.swartlandrelocations.co.za/',
   WA:'27791182258',                                 /* WhatsApp number: digits only, with country code */
   FORM_ENDPOINT:''                                  /* paste your Formspree form URL here so the quote forms really send */
 };
@@ -207,7 +207,7 @@ function render(){
         <div class="w"><label class="f" for="c_date">Preferred moving date</label><input id="c_date" name="date" type="date"></div>
         <div class="w"><label class="f" for="c_msg">Anything we should know? (optional)</label><textarea id="c_msg" name="message" rows="3" placeholder="Access, stairs, large or fragile items"></textarea></div>
         ${hidden(l)}
-        <div class="w"><button class="btn cfb" type="submit">Send my enquiry ${A}</button><div class="status" role="status" hidden></div><p class="cfn">By sending this form you accept our <a href="https://swartlandrelo-jpg.github.io/online-moving-quote/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p></div>
+        <div class="w"><button class="btn cfb" type="submit">Send my enquiry ${A}</button><div class="status" role="status" hidden></div><p class="cfn">By sending this form you accept our <a href="https://quote.swartlandrelocations.co.za/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p></div>
       </form>
     </div>
     <aside class="cfr" aria-label="What happens next">
